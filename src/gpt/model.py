@@ -1,4 +1,5 @@
 from torch import nn
+import torch
 from src.gpt.transformer import TransformerBlocks
 
 
@@ -12,13 +13,15 @@ class GPT(nn.Module):
        self.norm = nn.LayerNorm(embedding_size)
        self.vocab_w = nn.Linear(embedding_size, vocab_size)
 
-    # the input `x` has (B, T) where:
+    # input has (B, T) where:
     # B is the batch size
     # T is the time sequence (how many tokens/chars in each chunk) 
     # (later) C is the embedding size
-    def forward(self, x):
-        e = self.embedding_lookup(x)        # (B, T, C)
-        pos = self.positional_encoding(x)   # (B, T, C)
+    def forward(self, input):
+        # (B, T, C)
+        e = self.embedding_lookup(input)
+        # (T, C)
+        pos = self.positional_encoding(torch.arange(input.shape[1], device=input.device))
         tmp = e + pos
         tmp = self.transformers(tmp)
         tmp = self.norm(tmp)
