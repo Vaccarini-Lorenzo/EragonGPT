@@ -24,7 +24,7 @@ def generate(model: GPT, idx: Tensor, num_chars: int) -> Tensor:
 def main() -> None:
     device = get_device()
     checkpoint_path = require_path_env("GPT_CHECKPOINT_PATH")
-    num_chars = require_int_env("INFERENCE_NUM_CHARS")
+    num_chars = require_int_env("GPT_INFERENCE_NUM_CHARS")
 
     if not checkpoint_path.is_file():
         raise FileNotFoundError(

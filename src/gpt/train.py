@@ -17,7 +17,7 @@ def build_model(device: torch.device) -> tuple[GPT, dict[str, int]]:
     config = {
         "vocab_size": get_vocab_size(),
         "embedding_size": embedding_size,
-        "context_size": require_int_env("BLOCK_SIZE"),
+        "context_size": require_int_env("GPT_CONTEXT_SIZE"),
         "attention_heads": attention_heads,
         "head_size": embedding_size // attention_heads,
         "mlp_hidden_size_multiplier": require_int_env("GPT_MLP_MULTIPLIER"),
@@ -28,11 +28,11 @@ def build_model(device: torch.device) -> tuple[GPT, dict[str, int]]:
 
 
 @torch.no_grad()
-def evaluate(model: GPT, data: Tensor, iterations: int, device: torch.device) -> float:
+def evaluate(model: GPT, data: Tensor, iterations: int, batch_size: int, context_size: int, device: torch.device) -> float:
     model.eval()
     total_loss = 0.0
     for _ in range(iterations):
-        val_batch = get_batch(data).to(device)
+        val_batch = get_batch(data, batch_size, context_size).to(device)
         batch = val_batch[:, :-1]
         targets = val_batch[:, 1:]
         logits = model(batch)
@@ -44,6 +44,8 @@ def evaluate(model: GPT, data: Tensor, iterations: int, device: torch.device) ->
 
 
 def train_model(model: GPT, train_data: Tensor, val_data: Tensor, device: torch.device) -> None:
+    batch_size = require_int_env("GPT_BATCH_SIZE")
+    context_size = require_int_env("GPT_CONTEXT_SIZE")
     learning_rate = require_positive_float_env("GPT_LEARNING_RATE")
     train_iterations = require_int_env("GPT_TRAIN_ITERATIONS")
     eval_interval = require_int_env("GPT_EVAL_INTERVAL")
@@ -56,11 +58,11 @@ def train_model(model: GPT, train_data: Tensor, val_data: Tensor, device: torch.
     model.train()
     for step in range(train_iterations):
         if step % eval_interval == 0:
-            train_loss = evaluate(model, train_data, val_iterations, device)
-            val_loss = evaluate(model, val_data, val_iterations, device)
+            train_loss = evaluate(model, train_data, val_iterations, batch_size, context_size, device)
+            val_loss = evaluate(model, val_data, val_iterations, batch_size, context_size, device)
             print(f"step {step:5d} | train loss: {train_loss:.4f} | val loss: {val_loss:.4f}")
 
-        train_batch = get_batch(train_data).to(device)
+        train_batch = get_batch(train_data, batch_size, context_size).to(device)
         batch = train_batch[:, :-1]
         targets = train_batch[:, 1:]
 
@@ -71,8 +73,8 @@ def train_model(model: GPT, train_data: Tensor, val_data: Tensor, device: torch.
         loss.backward()
         optimizer.step()
 
-    final_train = evaluate(model, train_data, val_iterations, device)
-    final_val = evaluate(model, val_data, val_iterations, device)
+    final_train = evaluate(model, train_data, val_iterations, batch_size, context_size, device)
+    final_val = evaluate(model, val_data, val_iterations, batch_size, context_size, device)
     print(f"step {train_iterations:5d} | train loss: {final_train:.4f} | val loss: {final_val:.4f}")
 
 

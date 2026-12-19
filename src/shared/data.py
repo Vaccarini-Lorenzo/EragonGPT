@@ -3,7 +3,7 @@ from functools import lru_cache
 import torch
 from torch import Tensor
 
-from src.shared.env import require_env, require_float_env, require_int_env, require_path_env
+from src.shared.env import require_env, require_float_env, require_path_env
 
 
 @lru_cache(maxsize=1)
@@ -51,13 +51,10 @@ def decode(ids: list[int]) -> str:
     return "".join(itos[i] for i in ids)
 
 
-def get_batch(data: Tensor) -> Tensor:
-    batch_size = require_int_env("BATCH_SIZE")
-    block_size = require_int_env("BLOCK_SIZE")
-
+def get_batch(data: Tensor, batch_size: int, block_size: int) -> Tensor:
     if len(data) <= block_size:
         raise ValueError(
-            f"Dataset length ({len(data)}) must be greater than BLOCK_SIZE ({block_size})"
+            f"Dataset length ({len(data)}) must be greater than block_size ({block_size})"
         )
 
     starts = torch.randint(len(data) - block_size, (batch_size,))
