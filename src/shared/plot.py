@@ -31,6 +31,7 @@ def save_loss_svg(
     reference_line: tuple[float, str] | None = None,
     x_label: str = "Training Step",
     y_label: str = "Cross-Entropy Loss",
+    legend_headers: tuple[str, str] = ("Series", "Final Loss"),
 ) -> None:
     if not series or not any(s["points"] for s in series):
         raise ValueError("Cannot plot empty loss series.")
@@ -58,7 +59,9 @@ def save_loss_svg(
         '.subtitle { font-size: 12px; fill: #475569; }'
         '.axis-label { font-size: 12px; font-weight: 600; fill: #334155; }'
         '.tick { font-size: 11px; fill: #64748b; }'
-        '.legend { font-size: 12px; fill: #1e293b; font-weight: 500; }'
+        '.legend { font-size: 11.5px; fill: #1e293b; font-weight: 500; }'
+        '.legend-hdr { font-size: 10.5px; fill: #64748b; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; }'
+        '.legend-val { font-size: 11.5px; fill: #0f172a; font-weight: 700; font-variant-numeric: tabular-nums; }'
         '.ref-label { font-size: 11px; fill: #64748b; font-style: italic; }'
         '</style>',
         f'<rect x="1" y="1" width="{WIDTH - 2}" height="{HEIGHT - 2}" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>',
@@ -122,26 +125,50 @@ def save_loss_svg(
         end_x, end_y = pts[-1]
         parts.append(f'<circle cx="{sx(end_x):.1f}" cy="{sy(end_y):.1f}" r="3.6" fill="{color}"/>')
 
-    # Legend (top right inside plot area, auto-sized to longest label)
-    max_label_len = max(len(f"{s['label']} ({s['points'][-1][1]:.2f})") for s in series)
-    leg_w = max(177, 50 + max_label_len * 7)
+    # Legend rendered as a clean 2-column aligned mini-table (top right)
+    left_hdr, right_hdr = legend_headers
+    max_name_len = max(len(left_hdr), *(len(s["label"]) for s in series))
+    val_col_w = max(58, len(right_hdr) * 7 + 16)
+    leg_w = max(195, 44 + int(max_name_len * 6.5) + val_col_w + 14)
+    row_h = 18
+    hdr_h = 22
     leg_x = WIDTH - PAD_RIGHT - leg_w - 8
-    leg_y = PAD_TOP + 12
-    leg_h = 14 + 20 * len(series)
+    leg_y = PAD_TOP + 8
+    leg_h = hdr_h + row_h * len(series) + 10
+    val_x = leg_x + leg_w - 12
+
     parts.append(
         f'<rect x="{leg_x}" y="{leg_y}" width="{leg_w}" height="{leg_h}" rx="6" '
-        'fill="#ffffff" fill-opacity="0.92" stroke="#e2e8f0" stroke-width="1"/>'
+        'fill="#ffffff" fill-opacity="0.95" stroke="#cbd5e1" stroke-width="1"/>'
+    )
+    parts.append(
+        f'<text x="{leg_x + 36}" y="{leg_y + 15}" class="legend-hdr">{escape(left_hdr)}</text>'
+    )
+    parts.append(
+        f'<text x="{val_x}" y="{leg_y + 15}" text-anchor="end" class="legend-hdr">{escape(right_hdr)}</text>'
+    )
+    parts.append(
+        f'<line x1="{leg_x + 8}" y1="{leg_y + hdr_h}" x2="{leg_x + leg_w - 8}" y2="{leg_y + hdr_h}" '
+        'stroke="#e2e8f0" stroke-width="1"/>'
     )
     for idx, s in enumerate(series):
-        row_y = leg_y + 18 + idx * 20
+        row_y = leg_y + hdr_h + 15 + idx * row_h
         dash = ' stroke-dasharray="5 3"' if s.get("dashed") else ""
         end_val = s["points"][-1][1]
+        if idx % 2 == 1:
+            parts.append(
+                f'<rect x="{leg_x + 4}" y="{row_y - 12}" width="{leg_w - 8}" height="{row_h}" '
+                'rx="3" fill="#f8fafc"/>'
+            )
         parts.append(
-            f'<line x1="{leg_x + 10}" y1="{row_y - 4}" x2="{leg_x + 30}" y2="{row_y - 4}" '
+            f'<line x1="{leg_x + 10}" y1="{row_y - 4}" x2="{leg_x + 28}" y2="{row_y - 4}" '
             f'stroke="{s["color"]}" stroke-width="2.4"{dash}/>'
         )
         parts.append(
-            f'<text x="{leg_x + 38}" y="{row_y}" class="legend">{escape(s["label"])} ({end_val:.2f})</text>'
+            f'<text x="{leg_x + 36}" y="{row_y}" class="legend">{escape(s["label"])}</text>'
+        )
+        parts.append(
+            f'<text x="{val_x}" y="{row_y}" text-anchor="end" class="legend-val">{end_val:.2f}</text>'
         )
 
     # Axis titles
@@ -175,7 +202,8 @@ def save_params_bar_svg(
     if not items:
         raise ValueError("Cannot plot empty parameter list.")
 
-    pad_left = 215
+    max_label_len = max(len(item["label"]) for item in items)
+    pad_left = max(215, 24 + max_label_len * 7)
     pad_right = 76
     pad_top = 74
     pad_bottom = 58

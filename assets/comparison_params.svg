@@ -2,36 +2,39 @@
 <style>text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }.title { font-size: 17px; font-weight: 700; fill: #0f172a; }.subtitle { font-size: 12px; fill: #475569; }.axis-label { font-size: 12px; font-weight: 600; fill: #334155; }.tick { font-size: 11px; fill: #64748b; }.bar-label { font-size: 12px; fill: #1e293b; font-weight: 500; }.val-label { font-size: 12px; fill: #0f172a; font-weight: 700; }</style>
 <rect x="1" y="1" width="778" height="438" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
 <text x="32" y="30" class="title">Parameter Count by Architecture</text>
-<text x="32" y="49" class="subtitle">Trainable weights across the same 6 runs (log scale)</text>
-<line x1="215.0" y1="74" x2="215.0" y2="382" stroke="#e2e8f0" stroke-width="1"/>
-<text x="215.0" y="400" text-anchor="middle" class="tick">1K</text>
-<line x1="324.1" y1="74" x2="324.1" y2="382" stroke="#e2e8f0" stroke-width="1"/>
-<text x="324.1" y="400" text-anchor="middle" class="tick">10K</text>
-<line x1="433.1" y1="74" x2="433.1" y2="382" stroke="#e2e8f0" stroke-width="1"/>
-<text x="433.1" y="400" text-anchor="middle" class="tick">100K</text>
-<line x1="542.2" y1="74" x2="542.2" y2="382" stroke="#e2e8f0" stroke-width="1"/>
-<text x="542.2" y="400" text-anchor="middle" class="tick">1M</text>
-<line x1="651.2" y1="74" x2="651.2" y2="382" stroke="#e2e8f0" stroke-width="1"/>
-<text x="651.2" y="400" text-anchor="middle" class="tick">10M</text>
-<line x1="215" y1="74" x2="215" y2="382" stroke="#94a3b8" stroke-width="1.2"/>
-<line x1="215" y1="382" x2="704" y2="382" stroke="#94a3b8" stroke-width="1.2"/>
-<text x="203" y="103.7" text-anchor="end" class="bar-label">Bigram</text>
-<rect x="215.0" y="85.3" width="99.1" height="28.7" rx="4" fill="#94a3b8" fill-opacity="0.88"/>
-<text x="322.1" y="103.7" class="val-label">8.1K</text>
-<text x="203" y="155.0" text-anchor="end" class="bar-label">1 Attention Head</text>
-<rect x="215.0" y="136.6" width="108.8" height="28.7" rx="4" fill="#f59e0b" fill-opacity="0.88"/>
-<text x="331.8" y="155.0" class="val-label">9.9K</text>
-<text x="203" y="206.3" text-anchor="end" class="bar-label">Multi-Head (4x8)</text>
-<rect x="215.0" y="188.0" width="108.8" height="28.7" rx="4" fill="#10b981" fill-opacity="0.88"/>
-<text x="331.8" y="206.3" class="val-label">9.9K</text>
-<text x="203" y="257.7" text-anchor="end" class="bar-label">Multi-Head + 4 Blocks (bare)</text>
-<rect x="215.0" y="239.3" width="139.9" height="28.7" rx="4" fill="#ef4444" fill-opacity="0.88"/>
-<text x="362.9" y="257.7" class="val-label">19.2K</text>
-<text x="203" y="309.0" text-anchor="end" class="bar-label">Full Pre-LN GPT</text>
-<rect x="215.0" y="290.6" width="191.8" height="28.7" rx="4" fill="#2563eb" fill-opacity="0.88"/>
-<text x="414.8" y="309.0" class="val-label">57.4K</text>
-<text x="203" y="360.3" text-anchor="end" class="bar-label">Scaled Pre-LN GPT</text>
-<rect x="215.0" y="342.0" width="439.9" height="28.7" rx="4" fill="#7c3aed" fill-opacity="0.88"/>
-<text x="662.9" y="360.3" class="val-label">10.81M</text>
-<text x="459.5" y="426" text-anchor="middle" class="axis-label">Trainable Parameters (log scale)</text>
+<text x="32" y="49" class="subtitle">Trainable weights across all 7 runs (log scale)</text>
+<line x1="269.0" y1="74" x2="269.0" y2="382" stroke="#e2e8f0" stroke-width="1"/>
+<text x="269.0" y="400" text-anchor="middle" class="tick">1K</text>
+<line x1="358.6" y1="74" x2="358.6" y2="382" stroke="#e2e8f0" stroke-width="1"/>
+<text x="358.6" y="400" text-anchor="middle" class="tick">10K</text>
+<line x1="448.1" y1="74" x2="448.1" y2="382" stroke="#e2e8f0" stroke-width="1"/>
+<text x="448.1" y="400" text-anchor="middle" class="tick">100K</text>
+<line x1="537.7" y1="74" x2="537.7" y2="382" stroke="#e2e8f0" stroke-width="1"/>
+<text x="537.7" y="400" text-anchor="middle" class="tick">1M</text>
+<line x1="627.2" y1="74" x2="627.2" y2="382" stroke="#e2e8f0" stroke-width="1"/>
+<text x="627.2" y="400" text-anchor="middle" class="tick">10M</text>
+<line x1="269" y1="74" x2="269" y2="382" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="269" y1="382" x2="704" y2="382" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="257" y="100.0" text-anchor="end" class="bar-label">Bigram</text>
+<rect x="269.0" y="83.7" width="81.4" height="24.6" rx="4" fill="#94a3b8" fill-opacity="0.88"/>
+<text x="358.4" y="100.0" class="val-label">8.1K</text>
+<text x="257" y="144.0" text-anchor="end" class="bar-label">1 Attention Head</text>
+<rect x="269.0" y="127.7" width="89.3" height="24.6" rx="4" fill="#f59e0b" fill-opacity="0.88"/>
+<text x="366.3" y="144.0" class="val-label">9.9K</text>
+<text x="257" y="188.0" text-anchor="end" class="bar-label">Multi-Head (4x8)</text>
+<rect x="269.0" y="171.7" width="89.3" height="24.6" rx="4" fill="#10b981" fill-opacity="0.88"/>
+<text x="366.3" y="188.0" class="val-label">9.9K</text>
+<text x="257" y="232.0" text-anchor="end" class="bar-label">Multi-Head + 4 Blocks (bare)</text>
+<rect x="269.0" y="215.7" width="114.8" height="24.6" rx="4" fill="#ef4444" fill-opacity="0.88"/>
+<text x="391.8" y="232.0" class="val-label">19.2K</text>
+<text x="257" y="276.0" text-anchor="end" class="bar-label">Full Pre-LN GPT</text>
+<rect x="269.0" y="259.7" width="157.5" height="24.6" rx="4" fill="#2563eb" fill-opacity="0.88"/>
+<text x="434.5" y="276.0" class="val-label">57.4K</text>
+<text x="257" y="320.0" text-anchor="end" class="bar-label">Scaled Pre-LN GPT</text>
+<rect x="269.0" y="303.7" width="361.2" height="24.6" rx="4" fill="#7c3aed" fill-opacity="0.88"/>
+<text x="638.2" y="320.0" class="val-label">10.81M</text>
+<text x="257" y="364.0" text-anchor="end" class="bar-label">(Extra) Scaled Pre-LN GPT + Dropout</text>
+<rect x="269.0" y="347.7" width="394.7" height="24.6" rx="4" fill="#0f766e" fill-opacity="0.88"/>
+<text x="671.7" y="364.0" class="val-label">25.56M</text>
+<text x="486.5" y="426" text-anchor="middle" class="axis-label">Trainable Parameters (log scale)</text>
 </svg>
