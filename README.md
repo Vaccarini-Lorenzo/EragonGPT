@@ -8,10 +8,9 @@ As big fan of *Eragon*, I decided to see how a character-level language model be
 
 All models below were trained for **5,000 steps** on the cleaned *Inheritance Cycle* corpus (`3,508,990` characters, `90` unique characters, `90/10` train/validation split, uniform random baseline $\ln(90) = 4.50$). 
 
-<p align="center">
-  <img src="assets/comparison_val_loss.svg" alt="Validation Loss Across Architectures" width="49%" />
-  <img src="assets/comparison_params.svg" alt="Parameter Count by Architecture" width="49%" />
-</p>
+![Validation Loss Across Architectures](assets/comparison_val_loss.svg)
+
+![Parameter Count by Architecture](assets/comparison_params.svg)
 
 | Architecture | Params | Final Train Loss | Final Val Loss | Comments |
 |---|---:|---:|---:|---|
