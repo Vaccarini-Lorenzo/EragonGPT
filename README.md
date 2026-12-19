@@ -1,30 +1,29 @@
 # EragonGPT
 
-A small personal exercise to experiment with decoder-only transformer architectures (inspired by nanoGPT).
+A small personal exercise to experiment with decoder-only transformer architectures, largely inspired by Andrej Karpathy's lesson ([for reference](https://www.youtube.com/watch?v=kCc8FmEb1nY&t=1665s)).
 
-## About
-
-I am a big fan of *Eragon* and *The Inheritance Cycle*, so I decided to see how a character-level language model behaves when trained on the books.
+As big fan of *Eragon*, I decided to see how a character-level language model behaves when trained on Paolini's work. 
 
 ## Architecture Progression & Results
 
-All models below were trained for **5,000 steps** on the cleaned *Inheritance Cycle* character corpus (`3,508,990` characters, `90` unique characters, `90/10` train/validation split, uniform random baseline $\ln(90) = 4.50$). Attention runs share the same CPU-friendly setup (`batch_size = 32`, `context_size = 32`, `embedding_size = 32`, `lr = 1e-3`).
+All models below were trained for **5,000 steps** on the cleaned *Inheritance Cycle* corpus (`3,508,990` characters, `90` unique characters, `90/10` train/validation split, uniform random baseline $\ln(90) = 4.50$). 
 
 ![Validation Loss Across Architectures](assets/comparison_val_loss.svg)
 
-| Architecture | Params | Final Train Loss | Final Val Loss | Key Takeaway |
+| Architecture | Params | Final Train Loss | Final Val Loss | Comments |
 |---|---:|---:|---:|---|
-| **Simple Bigram** | `8,100` | `2.41` | **`2.41`** | Predicts next char from 1 char only; hits hard ceiling |
-| **1 Self-Attention Head** *(no LN/res/MLP)* | `9,946` | `2.31` | **`2.31`** | First jump from attending to prior context (`-0.10`) |
-| **Multi-Head Attention (4 × 8)** *(no LN/res/MLP)* | `9,946` | `2.22` | **`2.21`** | Exact same param count as 1 head, yet `-0.10` better |
-| **Multi-Head + 4 Blocks** *(no LN/res/MLP)* | `19,162` | `2.21` | **`2.19`** | 2× params, stalled at `~3.08` for 1,000+ steps (vanishing gradients) |
+| **Simple Bigram** | `8,100` | `2.41` | **`2.41`** | Simplest possible language model. As such, hits a hard ceiling. |
+| **1 Self-Attention Head** | `9,946` | `2.31` | **`2.31`** | First jump from attending to prior context (`-0.10`) |
+| **Multi-Head Attention (4 × 8)** | `9,946` | `2.22` | **`2.21`** | Exact same param count as 1 head, yet `-0.10` better |
+| **Multi-Head + 4 Blocks** | `19,162` | `2.21` | **`2.19`** | 2× params, stalled at `~3.08` for 1,000+ steps (vanishing gradients) |
 | **Full Pre-LN GPT** *(4 Heads, 4 Blocks + Residuals + LayerNorm + 4× MLP)* | `57,370` | `1.73` | **`1.72`** | Residual highway + LayerNorm remove the plateau; MLP drives a `-0.47` drop |
+| **Scaled Pre-LN GPT (H100)** *(6 Heads, 6 Blocks, Embd 384, Ctx 256)* | `10,808,154` | `1.01` | **`1.13`** | Coherent Eragon prose & dialogue; train/val gap (`0.12`) shows overfitting kicking in |
 
 ---
 
 ### 1. Simple Bigram Language Model
 
-Predicts the next character using only the single previous character (`nn.Embedding(90, 90)`).
+Predicts the next character using only the single previous character.
 
 ![Simple Bigram Language Model](assets/bigram_loss.svg)
 
@@ -38,7 +37,7 @@ Erd Orchwar, bthobappplsiepuimal t bars. lergy ha’se waveloremyesthesindould T
 
 ### 2. Single Self-Attention Head (No LayerNorm / Residuals / MLP)
 
-Replaces the direct bigram table with token + position embeddings feeding a single causal attention head (`head_size = 32`).
+Replaces the direct bigram table with char + position embeddings feeding a single causal attention head (`head_size = 32`).
 
 ![1 Self-Attention Head](assets/gpt_1head_loss.svg)
 
@@ -91,6 +90,21 @@ Adding Pre-LN LayerNorm, residual skip connections (`x + attn(ln(x))`, `x + mlp(
 ```text
 Slosion,” id as out with a purputonded with her wast?” I kirnacks, promeached awme hardlers so palless sarcon anmunding on of mein.”
 “What, and nenhing as reaped angregisted when bating the eyes eireq
+```
+
+---
+
+### 6. Scaled Pre-LN GPT (10.8M Params on H100)
+
+Scaling the exact same Pre-LN architecture to `embedding_size = 384`, `context_size = 256`, `6` heads (`head_size = 64`), `6` blocks, `batch_size = 64`, and `lr = 3e-4` drops validation loss down to **`1.13`** and starts generating grammatical English sentences and character names (*Eragon*). From step `2,000` onward, train loss (`1.01`) pulls noticeably below val loss (`1.13`), showing overfitting beginning on the `3.5M`-character corpus.
+
+![Scaled Pre-LN GPT (10.8M, H100)](assets/gpt_scaled_loss.svg)
+
+**Generated sample (200 chars):**
+```text
+Of sometime. We can’t leave them like it’s certain making a sure to Eragon wet upon such constructions cause for use.”
+
+Eragon went to join the above the hall and convince himself hummered in mysterio
 ```
 
 ---
