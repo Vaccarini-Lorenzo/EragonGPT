@@ -7,11 +7,17 @@ from torch.nn import functional as F
 from src.gpt.device import get_device
 from src.gpt.model import GPT
 from src.shared.data import get_batch, get_train_data, get_val_data, get_vocab_size
-from src.shared.env import require_env, require_int_env, require_path_env, require_positive_float_env
+from src.shared.env import (
+    require_dropout_env,
+    require_env,
+    require_int_env,
+    require_path_env,
+    require_positive_float_env,
+)
 from src.shared.plot import save_loss_svg
 
 
-def build_model(device: torch.device) -> tuple[GPT, dict[str, int]]:
+def build_model(device: torch.device) -> tuple[GPT, dict[str, int | float]]:
     embedding_size = require_int_env("GPT_EMBEDDING_SIZE")
     attention_heads = require_int_env("GPT_ATTENTION_HEADS")
     if embedding_size % attention_heads != 0:
@@ -27,6 +33,7 @@ def build_model(device: torch.device) -> tuple[GPT, dict[str, int]]:
         "head_size": embedding_size // attention_heads,
         "mlp_hidden_size_multiplier": require_int_env("GPT_MLP_MULTIPLIER"),
         "block_num": require_int_env("GPT_NUM_BLOCKS"),
+        "dropout": require_dropout_env("GPT_DROPOUT"),
     }
     model = GPT(**config).to(device)
     return model, config
@@ -121,7 +128,7 @@ def main() -> None:
         title=plot_title,
         subtitle=(
             f"params={param_count:,}, heads={config['attention_heads']}, blocks={config['block_num']}, "
-            f"embd={config['embedding_size']}, ctx={config['context_size']}, batch={batch_size}, lr={learning_rate}"
+            f"embd={config['embedding_size']}, ctx={config['context_size']}, dropout={config['dropout']}, batch={batch_size}, lr={learning_rate}"
         ),
         series=[
             {"label": "Train loss", "points": train_history, "color": "#2563eb"},

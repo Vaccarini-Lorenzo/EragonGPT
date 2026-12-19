@@ -45,6 +45,13 @@ def require_positive_float_env(name: str) -> float:
     return value
 
 
+def require_dropout_env(name: str) -> float:
+    value = float(require_env(name))
+    if not (0.0 <= value < 1.0):
+        raise ValueError(f"{name} must be in [0, 1), got {value}")
+    return value
+
+
 def require_path_env(name: str) -> Path:
     path = Path(require_env(name))
     if not path.is_absolute():
