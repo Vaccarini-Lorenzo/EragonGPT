@@ -2,8 +2,10 @@
 **/.agents
 **/scripts
 
-# Project data
+# Project data & trained weights
 /data
+/checkpoints
+*.pt
 
 # Byte-compiled / optimized / DLL files
 __pycache__/

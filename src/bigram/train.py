@@ -2,6 +2,7 @@ import torch
 from src.bigram.model import BigramModel
 from torch.nn import functional as F
 from src.shared.data import get_batch, get_train_data, get_val_data, get_vocab_size
+from src.shared.env import require_path_env
 
 learning_rate = 1e-2
 
@@ -44,3 +45,8 @@ if __name__ == "__main__":
     model = BigramModel(get_vocab_size())
     train_model(model, train_iterations_num=20000)
     validate(model, val_iterations_num=1000)
+
+    checkpoint_path = require_path_env("BIGRAM_CHECKPOINT_PATH")
+    checkpoint_path.parent.mkdir(parents=True, exist_ok=True)
+    torch.save(model.state_dict(), checkpoint_path)
+    print(f"saved checkpoint to {checkpoint_path}")

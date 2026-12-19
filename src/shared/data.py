@@ -1,56 +1,16 @@
 from functools import lru_cache
-import os
-from pathlib import Path
 
 import torch
 from torch import Tensor
 
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
-ENV_PATH = PROJECT_ROOT / ".env"
-
-
-def _load_dotenv(path: Path) -> None:
-    if not path.is_file():
-        return
-    for raw_line in path.read_text(encoding="utf-8").splitlines():
-        line = raw_line.strip()
-        if not line or line.startswith("#") or "=" not in line:
-            continue
-        key, value = line.split("=", 1)
-        os.environ.setdefault(key.strip(), value.strip().strip("\"'"))
-
-
-def _require_env(name: str) -> str:
-    _load_dotenv(ENV_PATH)
-    value = os.environ.get(name, "").strip()
-    if not value:
-        raise RuntimeError(f"Missing required environment variable: {name}")
-    return value
-
-
-def _require_int_env(name: str) -> int:
-    raw = _require_env(name)
-    value = int(raw)
-    if value <= 0:
-        raise ValueError(f"{name} must be > 0, got {value}")
-    return value
-
-
-def _require_float_env(name: str) -> float:
-    raw = _require_env(name)
-    value = float(raw)
-    if not (0.0 < value < 1.0):
-        raise ValueError(f"{name} must be between 0 and 1, got {value}")
-    return value
+from src.shared.env import require_env, require_float_env, require_int_env, require_path_env
 
 
 @lru_cache(maxsize=1)
 def _load_corpus() -> tuple[Tensor, Tensor, dict[str, int], dict[int, str]]:
-    data_dir = Path(_require_env("DATA_DIR"))
-    if not data_dir.is_absolute():
-        data_dir = PROJECT_ROOT / data_dir
-    corpus_file = _require_env("CORPUS_FILE")
-    train_split = _require_float_env("TRAIN_SPLIT")
+    data_dir = require_path_env("DATA_DIR")
+    corpus_file = require_env("CORPUS_FILE")
+    train_split = require_float_env("TRAIN_SPLIT")
 
     corpus_path = data_dir / corpus_file
     if not corpus_path.is_file():
@@ -92,8 +52,8 @@ def decode(ids: list[int]) -> str:
 
 
 def get_batch(data: Tensor) -> Tensor:
-    batch_size = _require_int_env("BATCH_SIZE")
-    block_size = _require_int_env("BLOCK_SIZE")
+    batch_size = require_int_env("BATCH_SIZE")
+    block_size = require_int_env("BLOCK_SIZE")
 
     if len(data) <= block_size:
         raise ValueError(
