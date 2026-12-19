@@ -2,11 +2,13 @@
 
 A small personal exercise to experiment with decoder-only transformer architectures, largely inspired by Andrej Karpathy's lesson ([for reference](https://www.youtube.com/watch?v=kCc8FmEb1nY)).
 
-As a big fan of *Eragon*, I decided to see how a character-level language model behaves when trained on Paolini's work. 
+As a big fan of *Eragon*, I decided to see how a character-level language model behaves when trained on Paolini's work.
 
 ## Architecture Progression & Results
 
-All models below were trained for **5,000 steps** on the cleaned *Inheritance Cycle* corpus (`3,508,990` characters, `90` unique characters, `90/10` train/validation split, uniform random baseline $\ln(90) = 4.50$). 
+As a learning excercise, rather than jumping straight to a finished Transformer, the experiments below are built **additively**: starting from the simplest possible character baseline, each architecture builds directly on top of the previous one by introducing (or scaling) one piece at a time. That makes it easy to see what each component actually buys in terms of validation loss and generated text.
+
+All runs were trained on the cleaned *Inheritance Cycle* corpus (`3,508,990` characters, `90` unique characters, `90/10` train/validation split, uniform random baseline $\ln(90) = 4.50$). Every chart compares the first **5,000 steps** on the same axis.
 
 ![Validation Loss Across Architectures](assets/comparison_val_loss.svg)
 
@@ -18,19 +20,19 @@ All models below were trained for **5,000 steps** on the cleaned *Inheritance Cy
 | **1 Self-Attention Head** | `9,946` | `2.31` | **`2.31`** | First jump from attending to prior context (`-0.10`) |
 | **Multi-Head Attention** | `9,946` | `2.22` | **`2.21`** | Exact same param count as 1 head, yet `-0.10` better |
 | **Multi-Head + 4 Blocks** | `19,162` | `2.21` | **`2.19`** | 2× params, stalled at `~3.08` for 1,000+ steps (vanishing gradients) |
-| **Full Pre-LN GPT** | `57,370` | `1.73` | **`1.72`** | Residual highway + LayerNorm remove the plateau; MLP drives a `-0.47` drop |
-| **Scaled Pre-LN GPT** | `10,808,154` | `1.01` | **`1.13`** | Coherent Eragon prose & dialogue. First signs of overfitting are showing |
-| **(Extra) Scaled Pre-LN GPT + Dropout** | `25,562,202` | `0.88` | **`1.05`** | Best val loss (`-0.08` further drop); val plateaus around `1.05` after step `5,000` |
+| **Full Pre-LN GPT** | `57,370` | `1.73` | **`1.72`** | Residual connections + LayerNorm remove the plateau; MLP drives a `-0.47` drop |
+| **Scaled Pre-LN GPT** | `10,808,154` | `1.01` | **`1.13`** | Eragon-like prose & dialogue; first signs of overfitting appear |
+| **(Extra) Scaled Pre-LN GPT + Dropout** | `25,562,202` | `0.88` | **`1.05`** | Low improvement to network size improvement but cleaner spelling & phrasing |
 
 ---
 
-### 1. Simple Bigram Language Model
-
-Predicts the next character using only the single previous character.
+### 1. Simple Bigram
 
 | Params | Block Size | Batch | LR | Steps |
 |---:|---:|---:|---:|---:|
 | `8,100` | `12` | `32` | `1e-2` | `5,000` |
+
+A lookup table that predicts the next character using **only the single previous character**. None of the tokens in a sequence talk to each other yet, so the model can only learn pairwise letter frequencies and quickly hits a hard ceiling at **`2.41`**.
 
 ![Simple Bigram Language Model](assets/bigram_loss.svg)
 
@@ -42,13 +44,16 @@ Erd Orchwar, bthobappplsiepuimal t bars. lergy ha’se waveloremyesthesindould T
 
 ---
 
-### 2. Single Self-Attention Head (No LayerNorm / Residuals / MLP)
-
-Replaces the direct bigram table with char + position embeddings feeding a single attention head.
+### 2. Adding a Single Self-Attention Head
 
 | Params | Embd | Ctx | Heads | Head Size | Blocks | LN / Res / MLP | Dropout | Batch | LR | Steps |
 |---:|---:|---:|---:|---:|---:|:---:|---:|---:|---:|---:|
 | `9,946` | `32` | `32` | `1` | `32` | `1` | No | `0.0` | `32` | `1e-3` | `5,000` |
+
+To break the bigram ceiling, the direct lookup table is replaced with character + positional embeddings and introduce **one self-attention head**.
+
+Tokens can now look back across the previous 32 characters instead of just 1, immediately dropping validation loss from `2.41` down to **`2.31`** and producing recognizable short words like `the`, `and`, `for`.
+
 
 ![1 Self-Attention Head](assets/gpt_1head_loss.svg)
 
@@ -61,13 +66,15 @@ Thary iontis wa
 
 ---
 
-### 3. Multi-Head Self-Attention (4 Heads × 8, No LayerNorm / Residuals / MLP)
-
-Splits the 32-dim attention layer into 4 parallel heads of size 8. Parameter count stays identical (`9,946`), yet loss drops another `-0.10`: multiple heads can track different patterns simultaneously.
+### 3. Splitting Into Multiple Heads
 
 | Params | Embd | Ctx | Heads | Head Size | Blocks | LN / Res / MLP | Dropout | Batch | LR | Steps |
 |---:|---:|---:|---:|---:|---:|:---:|---:|---:|---:|---:|
 | `9,946` | `32` | `32` | `4` | `8` | `1` | No | `0.0` | `32` | `1e-3` | `5,000` |
+
+A single attention head only gets one set of weights to average over everything it sees. It's hard to encode multiple relationships between chars in a single head, we might need more.
+
+Keeping the exact same embedding width (`32`) and **identical parameter count (`9,946`)**,the single head is split into **4 parallel heads of size 8**. Giving the model four independent communication channels drops validation loss another `-0.10` down to **`2.21`**.
 
 ![Multi-Head Self-Attention](assets/gpt_multihead_loss.svg)
 
@@ -79,13 +86,17 @@ Erar. I’rth gon Uthere non the wardt hes ide sistingizis, esis. War ieve. Them
 
 ---
 
-### 4. Multi-Head + 4 Stacked Blocks (No LayerNorm / Residuals / MLP)
-
-Stacking 4 bare attention blocks doubles the parameters (`19,162`) but exposes deep-network optimization trouble: without residual connections or LayerNorm, training stalls on a flat plateau around `3.08` from step `250` to `1,250` before slowly breaking through, finishing barely ahead of 1 block (`2.19` vs. `2.21`).
+### 4. Stacking Multiple Blocks
 
 | Params | Embd | Ctx | Heads | Head Size | Blocks | LN / Res / MLP | Dropout | Batch | LR | Steps |
 |---:|---:|---:|---:|---:|---:|:---:|---:|---:|---:|---:|
 | `19,162` | `32` | `32` | `4` | `8` | `4` | No | `0.0` | `32` | `1e-3` | `5,000` |
+
+One single attention block can only do so much. With (four) **multiple stacked attention blocks** the exchange of information and enrichment of vectors that have already attended to the previous context becomes possible.
+
+Even though this nearly doubles the parameters (`19,162`), the network actually struggles to train: without residual paths or normalization, gradients shrink across layers and training stalls on a flat plateau around `3.08` from step `250` to `1,250`.
+
+Depth alone is not enough without fixing these deep-network issues.
 
 ![Multi-Head + 4 Blocks](assets/gpt_multiblock_loss.svg)
 
@@ -99,9 +110,18 @@ es cowas furkearaci, bar to ung mepantaa Grladapiets.”
 
 ---
 
-### 5. Full Pre-LN GPT (Residuals + LayerNorm + Projection + 4× MLP)
+### 5. Adding Residuals, LayerNorm, and a Feedforward MLP
 
-Adding Pre-LN LayerNorm, residual skip connections (`x + attn(ln(x))`, `x + mlp(ln(x))`), the head output projection ($W_O$), and a 4× feedforward MLP eliminates the optimization plateau completely (`2.48` by step `250`) and drives validation loss down to **`1.72`**.
+Building on top of the exact same 4-block, 4-head skeleton from Step 4.
+
+To fix the deep-network bottleneck and give each token room to compute on the context it gathers the following optimizations are implemented:
+- **Residual connections**: create an uninterrupted gradient highway straight through the stack.
+- **Pre-LN LayerNorm**: keeps vector scales well-behaved before each sublayer.
+- **4× feedforward MLP**: processes each token individually and introduces some non-linear memory capacity.
+
+This is the standard transformer decoder architecture. The `3.08` plateau is overcome by step `250`, and validation loss plunges **`-0.47`** down to **`1.72`**.
+
+The generated sample starts sounding like English but it's still gibberish.
 
 | Params | Embd | Ctx | Heads | Head Size | Blocks | LN / Res / 4× MLP | Dropout | Batch | LR | Steps |
 |---:|---:|---:|---:|---:|---:|:---:|---:|---:|---:|---:|
@@ -117,9 +137,18 @@ Slosion,” id as out with a purputonded with her wast?” I kirnacks, promeache
 
 ---
 
-### 6. Scaled Pre-LN GPT (10.8M Params)
+### 6. Scaling the Model Up
 
-Scaling the exact same Pre-LN architecture up drops validation loss down to **`1.13`** and starts generating grammatical English sentences (still nonsense) and character names (*Eragon*). First signs of overfitting show on the `3.5M` character corpus.
+With the full Pre-LN Transformer architecture in place, it's time to scale it up (`57K` → `10.8M` params, ~`188×`):
+- **Context window**: `256` (`8×` longer)
+- **Embedding size**: `384` (`12×` wider)
+- **Depth & heads**: `6` heads / `6` blocks
+- **Batch size**: batch size `64`
+- **Lower learning rate**: `3e-4`
+
+Validation loss drops all the way to **`1.13`** and the model starts writing grammatical English sentences (still nonsense though) with real character names (*Eragon*).
+
+It's possible the first signs of overfitting: from step `2,000` onward, train loss (`1.01`) pulls below validation loss (`1.13`).
 
 | Params | Embd | Ctx | Heads | Head Size | Blocks | LN / Res / 4× MLP | Dropout | Batch | LR | Steps |
 |---:|---:|---:|---:|---:|---:|:---:|---:|---:|---:|---:|
@@ -136,13 +165,19 @@ Eragon went to join the above the hall and convince himself hummered in mysterio
 
 ---
 
-### 7. (Extra) Scaled Pre-LN GPT + Dropout (25.6M Params)
+### 7. Scaling Further with Dropout
 
-Scaling the architecture further and adding dropout brings validation loss down to **`1.05`** (`0.88` train).
+Finally, to push capacity further while countering the overfitting from Step 6 (`10.8M` → `25.6M` params, ~`2.4×`):
+- **Context window**: `512` (`2×` longer wrt the previous experiment)
+- **Embedding size**: `512` (`+33%` wider wrt the previous experiment)
+- **Depth & heads**: `8` heads / `8` blocks (`+25%` wrt the previous experiment)
+- **Regularization**: add **Dropout (`0.2`)** inside attention, after the head projection, and at the end of each MLP
+
+Nearly every generated word is now properly spelled English with pseudo-coherent fantasy phrasing.
 
 | Params | Embd | Ctx | Heads | Head Size | Blocks | LN / Res / 4× MLP | Dropout | Batch | LR | Steps |
 |---:|---:|---:|---:|---:|---:|:---:|---:|---:|---:|---:|
-| `25,562,202` | `512` | `512` | `8` | `64` | `8` | Yes | `0.2` | `64` | `3e-4` | `5,000` |
+| `25,562,202` | `512` | `512` | `8` | `64` | `8` | Yes | `0.2` | `64` | `3e-4` | `6,000` |
 
 ![(Extra) Scaled Pre-LN GPT + Dropout (25.6M)](assets/gpt_scaled_dropout_loss.svg)
 
