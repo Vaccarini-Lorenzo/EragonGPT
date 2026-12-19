@@ -46,14 +46,13 @@ class AttentionBlock(nn.Module):
                                  nn.Linear(embedding_size * mlp_hidden_size_multiplier, embedding_size))
 
     # input has shape (B, T, C)
-    # TODO: Check also log loss without residual connections
     def forward(self, input):
-       input_norm = self.pre_attention_norm(input)
-       heads_out = torch.cat([h(input_norm) for h in self.heads], dim=-1)
-       projection = self.projection(heads_out)
-       x = input + projection
-       x = x + self.mlp(self.pre_mlp_norm(x))
-       return x
+        input_norm = self.pre_attention_norm(input)
+        heads_out = torch.cat([h(input_norm) for h in self.heads], dim=-1)
+        projection = self.projection(heads_out)
+        x = input + projection
+        x = x + self.mlp(self.pre_mlp_norm(x))
+        return x
 
 
 class TransformerBlocks(nn.Module):

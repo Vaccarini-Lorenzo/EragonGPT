@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="440" viewBox="0 0 780 440">
+<style>text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }.title { font-size: 17px; font-weight: 700; fill: #0f172a; }.subtitle { font-size: 12px; fill: #475569; }.axis-label { font-size: 12px; font-weight: 600; fill: #334155; }.tick { font-size: 11px; fill: #64748b; }.legend { font-size: 12px; fill: #1e293b; font-weight: 500; }.ref-label { font-size: 11px; fill: #64748b; font-style: italic; }</style>
+<rect x="1" y="1" width="778" height="438" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="74" y="30" class="title">1 Self-Attention Head (No LN / Residuals / MLP)</text>
+<text x="74" y="49" class="subtitle">params=9,946, heads=1, blocks=1, embd=32, ctx=32, batch=32, lr=0.001</text>
+<line x1="74" y1="382.0" x2="748" y2="382.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="64" y="386.0" text-anchor="end" class="tick">2.00</text>
+<line x1="74" y1="330.3" x2="748" y2="330.3" stroke="#e2e8f0" stroke-width="1"/>
+<text x="64" y="334.3" text-anchor="end" class="tick">2.50</text>
+<line x1="74" y1="278.7" x2="748" y2="278.7" stroke="#e2e8f0" stroke-width="1"/>
+<text x="64" y="282.7" text-anchor="end" class="tick">3.00</text>
+<line x1="74" y1="227.0" x2="748" y2="227.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="64" y="231.0" text-anchor="end" class="tick">3.50</text>
+<line x1="74" y1="175.3" x2="748" y2="175.3" stroke="#e2e8f0" stroke-width="1"/>
+<text x="64" y="179.3" text-anchor="end" class="tick">4.00</text>
+<line x1="74" y1="123.7" x2="748" y2="123.7" stroke="#e2e8f0" stroke-width="1"/>
+<text x="64" y="127.7" text-anchor="end" class="tick">4.50</text>
+<line x1="74" y1="72.0" x2="748" y2="72.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="64" y="76.0" text-anchor="end" class="tick">5.00</text>
+<line x1="74.0" y1="72" x2="74.0" y2="382" stroke="#f1f5f9" stroke-width="1"/>
+<text x="74.0" y="400" text-anchor="middle" class="tick">0</text>
+<line x1="208.8" y1="72" x2="208.8" y2="382" stroke="#f1f5f9" stroke-width="1"/>
+<text x="208.8" y="400" text-anchor="middle" class="tick">1,000</text>
+<line x1="343.6" y1="72" x2="343.6" y2="382" stroke="#f1f5f9" stroke-width="1"/>
+<text x="343.6" y="400" text-anchor="middle" class="tick">2,000</text>
+<line x1="478.4" y1="72" x2="478.4" y2="382" stroke="#f1f5f9" stroke-width="1"/>
+<text x="478.4" y="400" text-anchor="middle" class="tick">3,000</text>
+<line x1="613.2" y1="72" x2="613.2" y2="382" stroke="#f1f5f9" stroke-width="1"/>
+<text x="613.2" y="400" text-anchor="middle" class="tick">4,000</text>
+<line x1="748.0" y1="72" x2="748.0" y2="382" stroke="#f1f5f9" stroke-width="1"/>
+<text x="748.0" y="400" text-anchor="middle" class="tick">5,000</text>
+<line x1="74" y1="72" x2="74" y2="382" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="74" y1="382" x2="748" y2="382" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="74" y1="123.7" x2="748" y2="123.7" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="154" y="117.7" text-anchor="start" class="ref-label">Uniform baseline ln(90) = 4.50</text>
+<polyline fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" points="74.0,119.5 107.7,297.2 141.4,310.8 175.1,320.7 208.8,328.4 242.5,334.5 276.2,337.4 309.9,340.4 343.6,342.1 377.3,343.1 411.0,345.2 444.7,344.5 478.4,346.0 512.1,346.0 545.8,346.6 579.5,346.8 613.2,347.9 646.9,348.3 680.6,348.9 714.3,348.7 748.0,349.8"/>
+<circle cx="748.0" cy="349.8" r="3.6" fill="#2563eb"/>
+<polyline fill="none" stroke="#ea580c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 4" points="74.0,119.7 107.7,297.6 141.4,311.2 175.1,321.3 208.8,329.3 242.5,335.1 276.2,338.1 309.9,341.2 343.6,342.1 377.3,343.5 411.0,345.4 444.7,345.9 478.4,346.7 512.1,346.9 545.8,347.0 579.5,348.3 613.2,349.0 646.9,348.8 680.6,349.7 714.3,349.5 748.0,350.5"/>
+<circle cx="748.0" cy="350.5" r="3.6" fill="#ea580c"/>
+<rect x="563" y="84" width="177" height="54" rx="6" fill="#ffffff" fill-opacity="0.92" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="573" y1="98" x2="593" y2="98" stroke="#2563eb" stroke-width="2.4"/>
+<text x="601" y="102" class="legend">Train loss (2.31)</text>
+<line x1="573" y1="118" x2="593" y2="118" stroke="#ea580c" stroke-width="2.4" stroke-dasharray="5 3"/>
+<text x="601" y="122" class="legend">Val loss (2.31)</text>
+<text x="411.0" y="426" text-anchor="middle" class="axis-label">Training Step</text>
+<text x="20" y="227.0" text-anchor="middle" class="axis-label" transform="rotate(-90 20 227.0)">Cross-Entropy Loss</text>
+</svg>

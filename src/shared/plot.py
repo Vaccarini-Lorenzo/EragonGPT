@@ -106,7 +106,7 @@ def save_loss_svg(
             'stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="5 4"/>'
         )
         parts.append(
-            f'<text x="{WIDTH - PAD_RIGHT - 4}" y="{ry - 6:.1f}" text-anchor="end" class="ref-label">{escape(ref_text)}</text>'
+            f'<text x="{PAD_LEFT + 80}" y="{ry - 6:.1f}" text-anchor="start" class="ref-label">{escape(ref_text)}</text>'
         )
 
     # Plot curves
@@ -122,12 +122,14 @@ def save_loss_svg(
         end_x, end_y = pts[-1]
         parts.append(f'<circle cx="{sx(end_x):.1f}" cy="{sy(end_y):.1f}" r="3.6" fill="{color}"/>')
 
-    # Legend (top right inside plot area)
-    leg_x = WIDTH - PAD_RIGHT - 185
+    # Legend (top right inside plot area, auto-sized to longest label)
+    max_label_len = max(len(f"{s['label']} ({s['points'][-1][1]:.2f})") for s in series)
+    leg_w = max(177, 50 + max_label_len * 7)
+    leg_x = WIDTH - PAD_RIGHT - leg_w - 8
     leg_y = PAD_TOP + 12
     leg_h = 14 + 20 * len(series)
     parts.append(
-        f'<rect x="{leg_x}" y="{leg_y}" width="177" height="{leg_h}" rx="6" '
+        f'<rect x="{leg_x}" y="{leg_y}" width="{leg_w}" height="{leg_h}" rx="6" '
         'fill="#ffffff" fill-opacity="0.92" stroke="#e2e8f0" stroke-width="1"/>'
     )
     for idx, s in enumerate(series):

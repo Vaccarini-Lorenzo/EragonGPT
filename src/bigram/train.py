@@ -103,7 +103,7 @@ def main() -> None:
     uniform_loss = math.log(vocab_size)
     save_loss_svg(
         path=plot_path,
-        title="Stage 1: Simple Bigram Language Model",
+        title="Simple Bigram Language Model",
         subtitle=f"vocab={vocab_size}, params={vocab_size * vocab_size:,}, batch={batch_size}, block={block_size}, lr={learning_rate}",
         series=[
             {"label": "Train loss", "points": train_history, "color": "#2563eb"},
