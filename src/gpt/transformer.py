@@ -57,9 +57,9 @@ class AttentionBlock(nn.Module):
 
 
 class TransformerBlocks(nn.Module):
-    def __init__(self, embedding_size, head_size, context_size, attention_heads, mlp_hidden_size_multiplie, num_blocks):
+    def __init__(self, embedding_size, head_size, context_size, attention_heads, mlp_hidden_size_multiplier, num_blocks):
         super().__init__()
-        self.blocks = nn.Sequential(*[AttentionBlock(embedding_size, head_size, context_size, attention_heads, mlp_hidden_size_multiplie) for _ in range(num_blocks)])
+        self.blocks = nn.Sequential(*[AttentionBlock(embedding_size, head_size, context_size, attention_heads, mlp_hidden_size_multiplier) for _ in range(num_blocks)])
 
     # input has shape (B, T, C)
     def forward(self, input):

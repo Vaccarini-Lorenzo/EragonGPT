@@ -38,6 +38,13 @@ def require_float_env(name: str) -> float:
     return value
 
 
+def require_positive_float_env(name: str) -> float:
+    value = float(require_env(name))
+    if value <= 0.0:
+        raise ValueError(f"{name} must be > 0, got {value}")
+    return value
+
+
 def require_path_env(name: str) -> Path:
     path = Path(require_env(name))
     if not path.is_absolute():
