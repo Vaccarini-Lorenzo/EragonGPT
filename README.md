@@ -8,7 +8,10 @@ As big fan of *Eragon*, I decided to see how a character-level language model be
 
 All models below were trained for **5,000 steps** on the cleaned *Inheritance Cycle* corpus (`3,508,990` characters, `90` unique characters, `90/10` train/validation split, uniform random baseline $\ln(90) = 4.50$). 
 
-![Validation Loss Across Architectures](assets/comparison_val_loss.svg)
+<p align="center">
+  <img src="assets/comparison_val_loss.svg" alt="Validation Loss Across Architectures" width="49%" />
+  <img src="assets/comparison_params.svg" alt="Parameter Count by Architecture" width="49%" />
+</p>
 
 | Architecture | Params | Final Train Loss | Final Val Loss | Comments |
 |---|---:|---:|---:|---|
@@ -17,7 +20,7 @@ All models below were trained for **5,000 steps** on the cleaned *Inheritance Cy
 | **Multi-Head Attention (4 × 8)** | `9,946` | `2.22` | **`2.21`** | Exact same param count as 1 head, yet `-0.10` better |
 | **Multi-Head + 4 Blocks** | `19,162` | `2.21` | **`2.19`** | 2× params, stalled at `~3.08` for 1,000+ steps (vanishing gradients) |
 | **Full Pre-LN GPT** *(4 Heads, 4 Blocks + Residuals + LayerNorm + 4× MLP)* | `57,370` | `1.73` | **`1.72`** | Residual highway + LayerNorm remove the plateau; MLP drives a `-0.47` drop |
-| **Scaled Pre-LN GPT (H100)** *(6 Heads, 6 Blocks, Embd 384, Ctx 256)* | `10,808,154` | `1.01` | **`1.13`** | Coherent Eragon prose & dialogue; train/val gap (`0.12`) shows overfitting kicking in |
+| **Scaled Pre-LN GPT** *(6 Heads, 6 Blocks, Embd 384, Ctx 256)* | `10,808,154` | `1.01` | **`1.13`** | Coherent Eragon prose & dialogue; train/val gap (`0.12`) shows overfitting kicking in |
 
 ---
 
@@ -37,7 +40,7 @@ Erd Orchwar, bthobappplsiepuimal t bars. lergy ha’se waveloremyesthesindould T
 
 ### 2. Single Self-Attention Head (No LayerNorm / Residuals / MLP)
 
-Replaces the direct bigram table with char + position embeddings feeding a single causal attention head (`head_size = 32`).
+Replaces the direct bigram table with char + position embeddings feeding a single attention head (`head_size = 32`).
 
 ![1 Self-Attention Head](assets/gpt_1head_loss.svg)
 
@@ -52,7 +55,7 @@ Thary iontis wa
 
 ### 3. Multi-Head Self-Attention (4 Heads × 8, No LayerNorm / Residuals / MLP)
 
-Splits the 32-dim attention layer into 4 parallel heads of size 8. Parameter count stays identical (`9,946`), yet loss drops another `-0.10` because multiple heads can track different patterns simultaneously.
+Splits the 32-dim attention layer into 4 parallel heads of size 8. Parameter count stays identical (`9,946`), yet loss drops another `-0.10`: multiple heads can track different patterns simultaneously.
 
 ![Multi-Head Self-Attention](assets/gpt_multihead_loss.svg)
 
@@ -94,11 +97,12 @@ Slosion,” id as out with a purputonded with her wast?” I kirnacks, promeache
 
 ---
 
-### 6. Scaled Pre-LN GPT (10.8M Params on H100)
+### 6. Scaled Pre-LN GPT (10.8M Params)
 
-Scaling the exact same Pre-LN architecture to `embedding_size = 384`, `context_size = 256`, `6` heads (`head_size = 64`), `6` blocks, `batch_size = 64`, and `lr = 3e-4` drops validation loss down to **`1.13`** and starts generating grammatical English sentences and character names (*Eragon*). From step `2,000` onward, train loss (`1.01`) pulls noticeably below val loss (`1.13`), showing overfitting beginning on the `3.5M`-character corpus.
+NOT CPU-friendy.
+Scaling the exact same Pre-LN architecture to `embedding_size = 384`, `context_size = 256`, `6` heads (`head_size = 64`), `6` blocks, `batch_size = 64`, and `lr = 3e-4` drops validation loss down to **`1.13`** and starts generating grammatical English sentences (still nonsense) and character names (*Eragon*). First signs of overfitting show on the `3.5M` character corpus.
 
-![Scaled Pre-LN GPT (10.8M, H100)](assets/gpt_scaled_loss.svg)
+![Scaled Pre-LN GPT (10.8M)](assets/gpt_scaled_loss.svg)
 
 **Generated sample (200 chars):**
 ```text

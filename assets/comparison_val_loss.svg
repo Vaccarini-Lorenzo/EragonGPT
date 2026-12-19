@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="780" height="440" viewBox="0 0 780 440">
 <style>text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }.title { font-size: 17px; font-weight: 700; fill: #0f172a; }.subtitle { font-size: 12px; fill: #475569; }.axis-label { font-size: 12px; font-weight: 600; fill: #334155; }.tick { font-size: 11px; fill: #64748b; }.legend { font-size: 12px; fill: #1e293b; font-weight: 500; }.ref-label { font-size: 11px; fill: #64748b; font-style: italic; }</style>
 <rect x="1" y="1" width="778" height="438" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
-<text x="74" y="30" class="title">Validation Loss Across Architectures (Eragon Corpus)</text>
-<text x="74" y="49" class="subtitle">vocab=90, 5,000 steps — from 8.1K-param Bigram to 10.8M-param Pre-LN GPT (H100)</text>
+<text x="74" y="30" class="title">Validation Loss Across Architectures</text>
+<text x="74" y="49" class="subtitle">vocab=90, 5,000 steps</text>
 <line x1="74" y1="382.0" x2="748" y2="382.0" stroke="#e2e8f0" stroke-width="1"/>
 <text x="64" y="386.0" text-anchor="end" class="tick">0.00</text>
 <line x1="74" y1="330.3" x2="748" y2="330.3" stroke="#e2e8f0" stroke-width="1"/>
@@ -45,19 +45,19 @@
 <circle cx="748.0" cy="293.2" r="3.6" fill="#2563eb"/>
 <polyline fill="none" stroke="#7c3aed" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" points="74.0,140.2 141.4,289.9 208.8,308.2 276.2,314.7 343.6,317.8 411.0,320.3 478.4,321.5 545.8,322.4 613.2,323.2 680.6,323.6 748.0,323.7"/>
 <circle cx="748.0" cy="323.7" r="3.6" fill="#7c3aed"/>
-<rect x="417" y="84" width="323" height="134" rx="6" fill="#ffffff" fill-opacity="0.92" stroke="#e2e8f0" stroke-width="1"/>
-<line x1="427" y1="98" x2="447" y2="98" stroke="#94a3b8" stroke-width="2.4"/>
-<text x="455" y="102" class="legend">Bigram (8.1K) (2.41)</text>
-<line x1="427" y1="118" x2="447" y2="118" stroke="#f59e0b" stroke-width="2.4"/>
-<text x="455" y="122" class="legend">1 Attention Head (9.9K) (2.31)</text>
-<line x1="427" y1="138" x2="447" y2="138" stroke="#10b981" stroke-width="2.4"/>
-<text x="455" y="142" class="legend">Multi-Head 4x8 (9.9K) (2.21)</text>
-<line x1="427" y1="158" x2="447" y2="158" stroke="#ef4444" stroke-width="2.4" stroke-dasharray="5 3"/>
-<text x="455" y="162" class="legend">Multi-Head + 4 Blocks bare (19K) (2.19)</text>
-<line x1="427" y1="178" x2="447" y2="178" stroke="#2563eb" stroke-width="2.4"/>
-<text x="455" y="182" class="legend">Full Pre-LN GPT (57K, CPU) (1.72)</text>
-<line x1="427" y1="198" x2="447" y2="198" stroke="#7c3aed" stroke-width="2.4"/>
-<text x="455" y="202" class="legend">Scaled Pre-LN GPT (10.8M, H100) (1.13)</text>
+<rect x="445" y="84" width="295" height="134" rx="6" fill="#ffffff" fill-opacity="0.92" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="455" y1="98" x2="475" y2="98" stroke="#94a3b8" stroke-width="2.4"/>
+<text x="483" y="102" class="legend">Bigram (2.41)</text>
+<line x1="455" y1="118" x2="475" y2="118" stroke="#f59e0b" stroke-width="2.4"/>
+<text x="483" y="122" class="legend">1 Attention Head (2.31)</text>
+<line x1="455" y1="138" x2="475" y2="138" stroke="#10b981" stroke-width="2.4"/>
+<text x="483" y="142" class="legend">Multi-Head (4x8) (2.21)</text>
+<line x1="455" y1="158" x2="475" y2="158" stroke="#ef4444" stroke-width="2.4" stroke-dasharray="5 3"/>
+<text x="483" y="162" class="legend">Multi-Head + 4 Blocks (bare) (2.19)</text>
+<line x1="455" y1="178" x2="475" y2="178" stroke="#2563eb" stroke-width="2.4"/>
+<text x="483" y="182" class="legend">Full Pre-LN GPT (1.72)</text>
+<line x1="455" y1="198" x2="475" y2="198" stroke="#7c3aed" stroke-width="2.4"/>
+<text x="483" y="202" class="legend">Scaled Pre-LN GPT (1.13)</text>
 <text x="411.0" y="426" text-anchor="middle" class="axis-label">Training Step</text>
 <text x="20" y="227.0" text-anchor="middle" class="axis-label" transform="rotate(-90 20 227.0)">Cross-Entropy Loss</text>
 </svg>

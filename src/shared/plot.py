@@ -156,3 +156,93 @@ def save_loss_svg(
     parts.append("</svg>")
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text("\n".join(parts) + "\n", encoding="utf-8")
+
+
+def _format_params(n: int) -> str:
+    if n >= 1_000_000:
+        return f"{n / 1_000_000:.2f}M"
+    if n >= 1_000:
+        return f"{n / 1_000:.1f}K"
+    return str(n)
+
+
+def save_params_bar_svg(
+    path: Path,
+    title: str,
+    subtitle: str,
+    items: list[dict],
+) -> None:
+    if not items:
+        raise ValueError("Cannot plot empty parameter list.")
+
+    pad_left = 215
+    pad_right = 76
+    pad_top = 74
+    pad_bottom = 58
+    plot_w = WIDTH - pad_left - pad_right
+    plot_h = HEIGHT - pad_top - pad_bottom
+
+    log_min = 3.0  # 1K
+    max_val = max(item["params"] for item in items)
+    log_max = max(7.4, math.log10(max_val) + 0.45)
+    sx = lambda v: pad_left + (math.log10(v) - log_min) / (log_max - log_min) * plot_w
+
+    parts: list[str] = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{HEIGHT}" viewBox="0 0 {WIDTH} {HEIGHT}">',
+        '<style>'
+        'text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }'
+        '.title { font-size: 17px; font-weight: 700; fill: #0f172a; }'
+        '.subtitle { font-size: 12px; fill: #475569; }'
+        '.axis-label { font-size: 12px; font-weight: 600; fill: #334155; }'
+        '.tick { font-size: 11px; fill: #64748b; }'
+        '.bar-label { font-size: 12px; fill: #1e293b; font-weight: 500; }'
+        '.val-label { font-size: 12px; fill: #0f172a; font-weight: 700; }'
+        '</style>',
+        f'<rect x="1" y="1" width="{WIDTH - 2}" height="{HEIGHT - 2}" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>',
+        f'<text x="32" y="30" class="title">{escape(title)}</text>',
+        f'<text x="32" y="49" class="subtitle">{escape(subtitle)}</text>',
+    ]
+
+    # Log-scale vertical grid lines (1K, 10K, 100K, 1M, 10M)
+    for exp in range(3, int(math.floor(log_max)) + 1):
+        val = 10 ** exp
+        px = sx(val)
+        tick_text = f"{10 ** (exp - 6)}M" if exp >= 6 else f"{10 ** (exp - 3)}K"
+        parts.append(
+            f'<line x1="{px:.1f}" y1="{pad_top}" x2="{px:.1f}" y2="{HEIGHT - pad_bottom}" stroke="#e2e8f0" stroke-width="1"/>'
+        )
+        parts.append(
+            f'<text x="{px:.1f}" y="{HEIGHT - pad_bottom + 18}" text-anchor="middle" class="tick">{tick_text}</text>'
+        )
+
+    # Axes
+    parts.append(
+        f'<line x1="{pad_left}" y1="{pad_top}" x2="{pad_left}" y2="{HEIGHT - pad_bottom}" stroke="#94a3b8" stroke-width="1.2"/>'
+    )
+    parts.append(
+        f'<line x1="{pad_left}" y1="{HEIGHT - pad_bottom}" x2="{WIDTH - pad_right}" y2="{HEIGHT - pad_bottom}" stroke="#94a3b8" stroke-width="1.2"/>'
+    )
+
+    row_step = plot_h / len(items)
+    bar_h = min(30.0, row_step * 0.56)
+    for i, item in enumerate(items):
+        cy = pad_top + row_step * (i + 0.5)
+        bx = pad_left
+        bw = max(4.0, sx(item["params"]) - bx)
+        parts.append(
+            f'<text x="{pad_left - 12}" y="{cy + 4:.1f}" text-anchor="end" class="bar-label">{escape(item["label"])}</text>'
+        )
+        parts.append(
+            f'<rect x="{bx:.1f}" y="{cy - bar_h / 2:.1f}" width="{bw:.1f}" height="{bar_h:.1f}" '
+            f'rx="4" fill="{item["color"]}" fill-opacity="0.88"/>'
+        )
+        parts.append(
+            f'<text x="{bx + bw + 8:.1f}" y="{cy + 4:.1f}" class="val-label">{_format_params(item["params"])}</text>'
+        )
+
+    parts.append(
+        f'<text x="{pad_left + plot_w / 2:.1f}" y="{HEIGHT - 14}" text-anchor="middle" class="axis-label">Trainable Parameters (log scale)</text>'
+    )
+    parts.append("</svg>")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("\n".join(parts) + "\n", encoding="utf-8")

@@ -2,7 +2,7 @@
 <style>text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }.title { font-size: 17px; font-weight: 700; fill: #0f172a; }.subtitle { font-size: 12px; fill: #475569; }.axis-label { font-size: 12px; font-weight: 600; fill: #334155; }.tick { font-size: 11px; fill: #64748b; }.legend { font-size: 12px; fill: #1e293b; font-weight: 500; }.ref-label { font-size: 11px; fill: #64748b; font-style: italic; }</style>
 <rect x="1" y="1" width="778" height="438" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
 <text x="74" y="30" class="title">Scaled Pre-LN GPT (6 Heads, 6 Blocks, Embd 384, Ctx 256)</text>
-<text x="74" y="49" class="subtitle">params=10,808,154, heads=6, blocks=6, embd=384, ctx=256, batch=64, lr=0.0003 (H100)</text>
+<text x="74" y="49" class="subtitle">params=10,808,154, heads=6, blocks=6, embd=384, ctx=256, batch=64, lr=0.0003</text>
 <line x1="74" y1="382.0" x2="748" y2="382.0" stroke="#e2e8f0" stroke-width="1"/>
 <text x="64" y="386.0" text-anchor="end" class="tick">0.00</text>
 <line x1="74" y1="320.0" x2="748" y2="320.0" stroke="#e2e8f0" stroke-width="1"/>
