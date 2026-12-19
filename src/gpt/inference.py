@@ -1,10 +1,12 @@
+import argparse
+
 import torch
 from torch import Tensor
 from torch.nn import functional as F
 
 from src.gpt.device import get_device
 from src.gpt.model import GPT
-from src.shared.data import decode
+from src.shared.data import decode, encode
 from src.shared.env import require_int_env, require_path_env
 
 
@@ -21,7 +23,19 @@ def generate(model: GPT, idx: Tensor, num_chars: int) -> Tensor:
     return idx
 
 
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Run inference with the trained GPT model.")
+    parser.add_argument(
+        "--prompt",
+        type=str,
+        default="",
+        help="Optional input text used to seed generation.",
+    )
+    return parser.parse_args()
+
+
 def main() -> None:
+    args = parse_args()
     device = get_device()
     checkpoint_path = require_path_env("GPT_CHECKPOINT_PATH")
     num_chars = require_int_env("GPT_INFERENCE_NUM_CHARS")
@@ -35,9 +49,15 @@ def main() -> None:
     model = GPT(**checkpoint["config"]).to(device)
     model.load_state_dict(checkpoint["state_dict"])
 
-    start_idx = torch.zeros((1, 1), dtype=torch.long, device=device)
-    generated = generate(model, start_idx, num_chars)
-    text = decode(generated[0, 1:].tolist())
+    if args.prompt:
+        start_idx = torch.tensor([encode(args.prompt)], dtype=torch.long, device=device)
+        generated = generate(model, start_idx, num_chars)
+        text = decode(generated[0].tolist())
+    else:
+        start_idx = torch.zeros((1, 1), dtype=torch.long, device=device)
+        generated = generate(model, start_idx, num_chars)
+        text = decode(generated[0, 1:].tolist())
+
     print(text)
 
 

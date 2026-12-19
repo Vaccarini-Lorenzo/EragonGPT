@@ -43,6 +43,9 @@ def get_vocab_size() -> int:
 
 def encode(text: str) -> list[int]:
     _, _, stoi, _ = _load_corpus()
+    unknown = sorted({ch for ch in text if ch not in stoi})
+    if unknown:
+        raise ValueError(f"Unsupported characters not in corpus vocabulary: {unknown!r}")
     return [stoi[ch] for ch in text]
 
 
