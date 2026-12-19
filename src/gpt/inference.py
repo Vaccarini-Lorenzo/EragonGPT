@@ -1,4 +1,5 @@
 import argparse
+from collections.abc import Iterator
 
 import torch
 from torch import Tensor
@@ -10,17 +11,17 @@ from src.shared.data import decode, encode
 from src.shared.env import require_int_env, require_path_env
 
 
-@torch.no_grad()
-def generate(model: GPT, idx: Tensor, num_chars: int) -> Tensor:
+def generate(model: GPT, idx: Tensor, num_chars: int) -> Iterator[int]:
     model.eval()
-    for _ in range(num_chars):
-        idx_cond = idx[:, -model.context_size :]              # (B, <= context_size)
-        logits = model(idx_cond)                              # (B, T, V)
-        last_logits = logits[:, -1, :]                        # (B, V)
-        probs = F.softmax(last_logits, dim=-1)                # (B, V)
-        next_token = torch.multinomial(probs, num_samples=1)  # (B, 1)
-        idx = torch.cat((idx, next_token), dim=1)             # (B, T + 1)
-    return idx
+    with torch.no_grad():
+        for _ in range(num_chars):
+            idx_cond = idx[:, -model.context_size :]              # (1, <= context_size)
+            logits = model(idx_cond)                              # (1, T, V)
+            last_logits = logits[:, -1, :]                        # (1, V)
+            probs = F.softmax(last_logits, dim=-1)                # (1, V)
+            next_token = torch.multinomial(probs, num_samples=1)  # (1, 1)
+            idx = torch.cat((idx_cond, next_token), dim=1)        # (1, <= context_size + 1)
+            yield int(next_token.item())
 
 
 def parse_args() -> argparse.Namespace:
@@ -51,14 +52,13 @@ def main() -> None:
 
     if args.prompt:
         start_idx = torch.tensor([encode(args.prompt)], dtype=torch.long, device=device)
-        generated = generate(model, start_idx, num_chars)
-        text = decode(generated[0].tolist())
+        print(args.prompt, end="", flush=True)
     else:
         start_idx = torch.zeros((1, 1), dtype=torch.long, device=device)
-        generated = generate(model, start_idx, num_chars)
-        text = decode(generated[0, 1:].tolist())
 
-    print(text)
+    for token_id in generate(model, start_idx, num_chars):
+        print(decode([token_id]), end="", flush=True)
+    print()
 
 
 if __name__ == "__main__":
