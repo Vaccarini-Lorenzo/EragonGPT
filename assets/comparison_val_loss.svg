@@ -2,7 +2,7 @@
 <style>text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }.title { font-size: 17px; font-weight: 700; fill: #0f172a; }.subtitle { font-size: 12px; fill: #475569; }.axis-label { font-size: 12px; font-weight: 600; fill: #334155; }.tick { font-size: 11px; fill: #64748b; }.legend { font-size: 11.5px; fill: #1e293b; font-weight: 500; }.legend-hdr { font-size: 10.5px; fill: #64748b; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; }.legend-val { font-size: 11.5px; fill: #0f172a; font-weight: 700; font-variant-numeric: tabular-nums; }.ref-label { font-size: 11px; fill: #64748b; font-style: italic; }</style>
 <rect x="1" y="1" width="778" height="438" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
 <text x="74" y="30" class="title">Validation Loss Across Architectures</text>
-<text x="74" y="49" class="subtitle">vocab=90, 5,000 steps</text>
+<text x="74" y="49" class="subtitle">char-normalized nats/char, 5,000 steps</text>
 <line x1="74" y1="382.0" x2="748" y2="382.0" stroke="#e2e8f0" stroke-width="1"/>
 <text x="64" y="386.0" text-anchor="end" class="tick">0.00</text>
 <line x1="74" y1="330.3" x2="748" y2="330.3" stroke="#e2e8f0" stroke-width="1"/>
@@ -32,7 +32,7 @@
 <line x1="74" y1="72" x2="74" y2="382" stroke="#94a3b8" stroke-width="1.2"/>
 <line x1="74" y1="382" x2="748" y2="382" stroke="#94a3b8" stroke-width="1.2"/>
 <line x1="74" y1="149.5" x2="748" y2="149.5" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="5 4"/>
-<text x="154" y="143.5" text-anchor="start" class="ref-label">Uniform baseline ln(90) = 4.50</text>
+<text x="154" y="143.5" text-anchor="start" class="ref-label">Uniform char baseline ln(90) = 4.50</text>
 <polyline fill="none" stroke="#94a3b8" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" points="74.0,128.1 107.7,232.2 141.4,251.8 175.1,254.6 208.8,255.9 242.5,256.5 276.2,257.0 309.9,257.1 343.6,256.8 377.3,257.3 411.0,257.4 444.7,257.7 478.4,257.9 512.1,257.8 545.8,257.6 579.5,257.5 613.2,257.7 646.9,257.7 680.6,257.9 714.3,257.6 748.0,257.4"/>
 <circle cx="748.0" cy="257.4" r="3.6" fill="#94a3b8"/>
 <polyline fill="none" stroke="#f59e0b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" points="74.0,147.5 107.7,236.5 141.4,243.3 175.1,248.3 208.8,252.3 242.5,255.2 276.2,256.7 309.9,258.3 343.6,258.7 377.3,259.4 411.0,260.4 444.7,260.6 478.4,261.0 512.1,261.1 545.8,261.2 579.5,261.8 613.2,262.2 646.9,262.1 680.6,262.5 714.3,262.4 748.0,262.9"/>
@@ -47,34 +47,40 @@
 <circle cx="748.0" cy="323.7" r="3.6" fill="#7c3aed"/>
 <polyline fill="none" stroke="#0f766e" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" points="74.0,143.0 141.4,273.9 208.8,305.8 276.2,315.5 343.6,320.1 411.0,322.9 478.4,324.5 545.8,325.8 613.2,326.4 680.6,327.0 748.0,327.5"/>
 <circle cx="748.0" cy="327.5" r="3.6" fill="#0f766e"/>
-<rect x="369" y="80" width="371" height="158" rx="6" fill="#ffffff" fill-opacity="0.95" stroke="#cbd5e1" stroke-width="1"/>
-<text x="405" y="95" class="legend-hdr">Architecture</text>
-<text x="728" y="95" text-anchor="end" class="legend-hdr">Plateau LL</text>
-<line x1="377" y1="102" x2="732" y2="102" stroke="#e2e8f0" stroke-width="1"/>
-<line x1="379" y1="113" x2="397" y2="113" stroke="#94a3b8" stroke-width="2.4"/>
-<text x="405" y="117" class="legend">Bigram</text>
-<text x="728" y="117" text-anchor="end" class="legend-val">2.41</text>
-<rect x="373" y="123" width="363" height="18" rx="3" fill="#f8fafc"/>
-<line x1="379" y1="131" x2="397" y2="131" stroke="#f59e0b" stroke-width="2.4"/>
-<text x="405" y="135" class="legend">1 Attention Head</text>
-<text x="728" y="135" text-anchor="end" class="legend-val">2.31</text>
-<line x1="379" y1="149" x2="397" y2="149" stroke="#10b981" stroke-width="2.4"/>
-<text x="405" y="153" class="legend">Multi-Head (4x8)</text>
-<text x="728" y="153" text-anchor="end" class="legend-val">2.21</text>
-<rect x="373" y="159" width="363" height="18" rx="3" fill="#f8fafc"/>
-<line x1="379" y1="167" x2="397" y2="167" stroke="#ef4444" stroke-width="2.4" stroke-dasharray="5 3"/>
-<text x="405" y="171" class="legend">Multi-Head + 4 Blocks (bare)</text>
-<text x="728" y="171" text-anchor="end" class="legend-val">2.19</text>
-<line x1="379" y1="185" x2="397" y2="185" stroke="#2563eb" stroke-width="2.4"/>
-<text x="405" y="189" class="legend">Full Pre-LN GPT</text>
-<text x="728" y="189" text-anchor="end" class="legend-val">1.72</text>
-<rect x="373" y="195" width="363" height="18" rx="3" fill="#f8fafc"/>
-<line x1="379" y1="203" x2="397" y2="203" stroke="#7c3aed" stroke-width="2.4"/>
-<text x="405" y="207" class="legend">Scaled Pre-LN GPT</text>
-<text x="728" y="207" text-anchor="end" class="legend-val">1.13</text>
-<line x1="379" y1="221" x2="397" y2="221" stroke="#0f766e" stroke-width="2.4"/>
-<text x="405" y="225" class="legend">(Extra) Scaled Pre-LN GPT + Dropout</text>
-<text x="728" y="225" text-anchor="end" class="legend-val">1.06</text>
+<polyline fill="none" stroke="#db2777" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" points="74.0,259.8 107.7,311.5 141.4,315.6 175.1,319.0 208.8,321.9 242.5,323.9 276.2,325.5 309.9,326.5 343.6,327.2 377.3,327.9 411.0,328.3 444.7,328.5 478.4,328.7 512.1,328.9 545.8,328.9 579.5,328.9 613.2,328.9 646.9,328.9 680.6,328.9 714.3,328.7 748.0,328.6"/>
+<circle cx="748.0" cy="328.6" r="3.6" fill="#db2777"/>
+<rect x="369" y="78" width="371" height="170" rx="6" fill="#ffffff" fill-opacity="0.95" stroke="#cbd5e1" stroke-width="1"/>
+<text x="405" y="93" class="legend-hdr">Architecture</text>
+<text x="728" y="93" text-anchor="end" class="legend-hdr">Best /ch</text>
+<line x1="377" y1="100" x2="732" y2="100" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="379" y1="110" x2="397" y2="110" stroke="#94a3b8" stroke-width="2.4"/>
+<text x="405" y="114" class="legend">Bigram</text>
+<text x="728" y="114" text-anchor="end" class="legend-val">2.41</text>
+<rect x="373" y="119" width="363" height="17" rx="3" fill="#f8fafc"/>
+<line x1="379" y1="127" x2="397" y2="127" stroke="#f59e0b" stroke-width="2.4"/>
+<text x="405" y="131" class="legend">1 Attention Head</text>
+<text x="728" y="131" text-anchor="end" class="legend-val">2.31</text>
+<line x1="379" y1="144" x2="397" y2="144" stroke="#10b981" stroke-width="2.4"/>
+<text x="405" y="148" class="legend">Multi-Head (4x8)</text>
+<text x="728" y="148" text-anchor="end" class="legend-val">2.21</text>
+<rect x="373" y="153" width="363" height="17" rx="3" fill="#f8fafc"/>
+<line x1="379" y1="161" x2="397" y2="161" stroke="#ef4444" stroke-width="2.4" stroke-dasharray="5 3"/>
+<text x="405" y="165" class="legend">Multi-Head + 4 Blocks (bare)</text>
+<text x="728" y="165" text-anchor="end" class="legend-val">2.19</text>
+<line x1="379" y1="178" x2="397" y2="178" stroke="#2563eb" stroke-width="2.4"/>
+<text x="405" y="182" class="legend">Full Pre-LN GPT</text>
+<text x="728" y="182" text-anchor="end" class="legend-val">1.72</text>
+<rect x="373" y="187" width="363" height="17" rx="3" fill="#f8fafc"/>
+<line x1="379" y1="195" x2="397" y2="195" stroke="#7c3aed" stroke-width="2.4"/>
+<text x="405" y="199" class="legend">Scaled Pre-LN GPT</text>
+<text x="728" y="199" text-anchor="end" class="legend-val">1.13</text>
+<line x1="379" y1="212" x2="397" y2="212" stroke="#0f766e" stroke-width="2.4"/>
+<text x="405" y="216" class="legend">(Extra) Scaled Pre-LN GPT + Dropout</text>
+<text x="728" y="216" text-anchor="end" class="legend-val">1.06</text>
+<rect x="373" y="221" width="363" height="17" rx="3" fill="#f8fafc"/>
+<line x1="379" y1="229" x2="397" y2="229" stroke="#db2777" stroke-width="2.4"/>
+<text x="405" y="233" class="legend">BPE Pre-LN GPT (Vocab 2K)</text>
+<text x="728" y="233" text-anchor="end" class="legend-val">1.03</text>
 <text x="411.0" y="426" text-anchor="middle" class="axis-label">Training Step</text>
-<text x="20" y="227.0" text-anchor="middle" class="axis-label" transform="rotate(-90 20 227.0)">Cross-Entropy Loss</text>
+<text x="20" y="227.0" text-anchor="middle" class="axis-label" transform="rotate(-90 20 227.0)">Cross-Entropy Loss (nats/char)</text>
 </svg>

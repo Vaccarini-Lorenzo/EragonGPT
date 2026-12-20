@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="440" viewBox="0 0 780 440">
+<style>text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }.title { font-size: 17px; font-weight: 700; fill: #0f172a; }.subtitle { font-size: 12px; fill: #475569; }.axis-label { font-size: 12px; font-weight: 600; fill: #334155; }.tick { font-size: 11px; fill: #64748b; }.legend { font-size: 11.5px; fill: #1e293b; font-weight: 500; }.legend-hdr { font-size: 10.5px; fill: #64748b; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; }.legend-val { font-size: 11.5px; fill: #0f172a; font-weight: 700; font-variant-numeric: tabular-nums; }.ref-label { font-size: 11px; fill: #64748b; font-style: italic; }</style>
+<rect x="1" y="1" width="778" height="438" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="74" y="30" class="title">BPE Pre-LN GPT (Vocab 2000, 6 Heads, 6 Blocks, Embd 384, Ctx 256, Dropout 0.3)</text>
+<text x="74" y="49" class="subtitle">params=12,276,944, vocab=2,000 (3.29 ch/tok), best val=3.38/tok (1.03/ch, 1.46 bpb), dropout=0.3, lr=0.0003</text>
+<line x1="74" y1="382.0" x2="748" y2="382.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="64" y="386.0" text-anchor="end" class="tick">0.50</text>
+<line x1="74" y1="320.0" x2="748" y2="320.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="64" y="324.0" text-anchor="end" class="tick">1.00</text>
+<line x1="74" y1="258.0" x2="748" y2="258.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="64" y="262.0" text-anchor="end" class="tick">1.50</text>
+<line x1="74" y1="196.0" x2="748" y2="196.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="64" y="200.0" text-anchor="end" class="tick">2.00</text>
+<line x1="74" y1="134.0" x2="748" y2="134.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="64" y="138.0" text-anchor="end" class="tick">2.50</text>
+<line x1="74" y1="72.0" x2="748" y2="72.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="64" y="76.0" text-anchor="end" class="tick">3.00</text>
+<line x1="74.0" y1="72" x2="74.0" y2="382" stroke="#f1f5f9" stroke-width="1"/>
+<text x="74.0" y="400" text-anchor="middle" class="tick">0</text>
+<line x1="208.8" y1="72" x2="208.8" y2="382" stroke="#f1f5f9" stroke-width="1"/>
+<text x="208.8" y="400" text-anchor="middle" class="tick">1,000</text>
+<line x1="343.6" y1="72" x2="343.6" y2="382" stroke="#f1f5f9" stroke-width="1"/>
+<text x="343.6" y="400" text-anchor="middle" class="tick">2,000</text>
+<line x1="478.4" y1="72" x2="478.4" y2="382" stroke="#f1f5f9" stroke-width="1"/>
+<text x="478.4" y="400" text-anchor="middle" class="tick">3,000</text>
+<line x1="613.2" y1="72" x2="613.2" y2="382" stroke="#f1f5f9" stroke-width="1"/>
+<text x="613.2" y="400" text-anchor="middle" class="tick">4,000</text>
+<line x1="748.0" y1="72" x2="748.0" y2="382" stroke="#f1f5f9" stroke-width="1"/>
+<text x="748.0" y="400" text-anchor="middle" class="tick">5,000</text>
+<line x1="74" y1="72" x2="74" y2="382" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="74" y1="382" x2="748" y2="382" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="74" y1="157.6" x2="748" y2="157.6" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="154" y="151.6" text-anchor="start" class="ref-label">Uniform baseline ln(2000) / 3.29 = 2.31/ch</text>
+<polyline fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" points="74.0,146.4 107.7,273.9 141.4,285.3 175.1,294.6 208.8,303.5 242.5,310.1 276.2,315.8 309.9,320.1 343.6,323.8 377.3,327.1 411.0,330.0 444.7,332.6 478.4,335.4 512.1,337.8 545.8,339.9 579.5,342.2 613.2,344.3 646.9,346.3 680.6,348.3 714.3,350.0 748.0,351.6"/>
+<circle cx="748.0" cy="351.6" r="3.6" fill="#2563eb"/>
+<polyline fill="none" stroke="#ea580c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 4" points="74.0,150.7 107.7,274.8 141.4,284.6 175.1,292.8 208.8,299.8 242.5,304.5 276.2,308.4 309.9,310.8 343.6,312.5 377.3,314.0 411.0,315.2 444.7,315.7 478.4,316.2 512.1,316.6 545.8,316.5 579.5,316.5 613.2,316.7 646.9,316.6 680.6,316.5 714.3,316.0 748.0,315.8"/>
+<circle cx="748.0" cy="315.8" r="3.6" fill="#ea580c"/>
+<rect x="453" y="80" width="287" height="68" rx="6" fill="#ffffff" fill-opacity="0.95" stroke="#cbd5e1" stroke-width="1"/>
+<text x="489" y="95" class="legend-hdr">Series</text>
+<text x="728" y="95" text-anchor="end" class="legend-hdr">Final Loss</text>
+<line x1="461" y1="102" x2="732" y2="102" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="463" y1="113" x2="481" y2="113" stroke="#2563eb" stroke-width="2.4"/>
+<text x="489" y="117" class="legend">Train loss (nats/char)</text>
+<text x="728" y="117" text-anchor="end" class="legend-val">0.74</text>
+<rect x="457" y="123" width="279" height="18" rx="3" fill="#f8fafc"/>
+<line x1="463" y1="131" x2="481" y2="131" stroke="#ea580c" stroke-width="2.4" stroke-dasharray="5 3"/>
+<text x="489" y="135" class="legend">Val loss (nats/char)</text>
+<text x="728" y="135" text-anchor="end" class="legend-val">1.03</text>
+<text x="411.0" y="426" text-anchor="middle" class="axis-label">Training Step</text>
+<text x="20" y="227.0" text-anchor="middle" class="axis-label" transform="rotate(-90 20 227.0)">Cross-Entropy Loss</text>
+</svg>

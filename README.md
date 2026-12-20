@@ -8,7 +8,7 @@ As a big fan of *Eragon*, I decided to see how a character-level language model 
 
 As a learning excercise, rather than jumping straight to a finished Transformer, the experiments below are built **additively**: starting from the simplest possible character baseline, each architecture builds directly on top of the previous one by introducing (or scaling) one piece at a time. That makes it easy to see what each component actually buys in terms of validation loss and generated text.
 
-All runs were trained on the cleaned *Inheritance Cycle* corpus (`3,508,990` characters, `90` unique characters, `90/10` train/validation split, uniform random baseline $\ln(90) = 4.50$). Every chart compares the first **5,000 steps** on the same axis.
+All runs were trained on the cleaned *Inheritance Cycle* corpus (`3,508,990` characters, `90` unique characters, `90/10` train/validation split, uniform char baseline $\ln(90) = 4.50$). Every chart compares the first **5,000 steps** on the same char-normalized axis (`nats/char`, so character and BPE runs remain apples-to-apples).
 
 ![Validation Loss Across Architectures](assets/comparison_val_loss.svg)
 
@@ -23,6 +23,7 @@ All runs were trained on the cleaned *Inheritance Cycle* corpus (`3,508,990` cha
 | **Full Pre-LN GPT** | `57,370` | `1.73` | **`1.72`** | Residual connections + LayerNorm remove the plateau; MLP drives a `-0.47` drop |
 | **Scaled Pre-LN GPT** | `10,808,154` | `1.01` | **`1.13`** | Eragon-like prose & dialogue; first signs of overfitting appear |
 | **(Extra) Scaled Pre-LN GPT + Dropout** | `25,562,202` | `0.88` | **`1.05`** | Low improvement to network size improvement but cleaner spelling & phrasing |
+| **BPE Pre-LN GPT (Vocab 2K)** | `12,276,944` | `0.80/ch` *(2.61/tok)* | **`1.03/ch`** *(3.38/tok)* | New best (`1.46 bpb`) with half the params of Step 7; best val at step 4,000 before overfitting |
 
 ---
 
@@ -184,6 +185,35 @@ Nearly every generated word is now properly spelled English with pseudo-coherent
 **Generated sample (200 chars):**
 ```text
 The warriors of the force of a man-bearer cloud deadly wrapped onto a low tiny buildings, where from battle of a thousand man, pool green, and jet over to the bread into each with a crew of two diamon
+```
+
+---
+
+### 8. Byte-Level BPE Tokenization
+
+Instead of predicting one character at a time (`vocab = 90`), the tokenizer is swapped to a **Byte-Level BPE tokenizer** (`vocab = 2,000`) fitted on the training split only (`~3.29 chars/token`, compressing the corpus from `3.16M` chars down to `974K` tokens and turning frequent names like `Eragon` and `Saphira` into single tokens):
+- **Effective context**: `256` BPE tokens ≈ `~840` characters (~1.6× longer effective memory than Step 7's `512` characters)
+- **Model size**: back down to `6` heads / `6` blocks / `384` embd (`12.3M` params — less than half of Step 7)
+- **Regularization**: `dropout = 0.3` + best-validation checkpointing
+- **Fair loss comparison**: raw BPE cross-entropy (`nats/token`) isn't directly comparable to character loss, so losses are normalized to `nats/char` (`loss * val_tokens / val_chars`) and bits-per-byte (`bpb`)
+
+Validation loss hits a new best of **`1.03 nats/char`** (`3.38 nats/tok`, `1.46 bpb`) at step **`4,000`** before turning upward (`1.0269 → 1.0339`), showing the classic U-shaped overfitting boundary of a `3.5M`-character corpus.
+
+| Params | Vocab | Embd | Ctx | Heads | Head Size | Blocks | LN / Res / 4× MLP | Dropout | Batch | LR | Steps |
+|---:|---:|---:|---:|---:|---:|---:|:---:|---:|---:|---:|---:|
+| `12,276,944` | `2,000` (BPE) | `384` | `256` | `6` | `64` | `6` | Yes | `0.3` | `64` | `3e-4` | `5,000` *(best @ 4,000)* |
+
+![BPE Pre-LN GPT (12.3M)](assets/gpt_bpe_loss.svg)
+
+**Generated sample (200 tokens):**
+```text
+Braising his beard, he deposited the courtyard and took a deep breaths appeared slow, standing in his strab, and murmured, “Gcome, you say. It doesn’t seem to be well far away.”
+
+Sumatching himself upright and paced Eragon’s own account. Instead of midst, he listened. “Is that this goes this happen?”
+
+“Aye. There Kells the dwarves have no way inside, with Nia ago. There are many elves here.”
+
+As I met the same examining the pavilion, Oromis brought about where he found the sites etched in one of his back and gvelvet lined to Eragon, enjoying by the two of them. “That is Islanzadí, but we certain dwarf law, so long as you wish to del
 ```
 
 ---
