@@ -21,10 +21,10 @@
 <text x="257" y="135.8" text-anchor="end" class="bar-label">1 Attention Head</text>
 <rect x="269.0" y="120.6" width="89.3" height="22.3" rx="4" fill="#f59e0b" fill-opacity="0.88"/>
 <text x="366.3" y="135.8" class="val-label">9.9K</text>
-<text x="257" y="174.2" text-anchor="end" class="bar-label">Multi-Head (4x8)</text>
+<text x="257" y="174.2" text-anchor="end" class="bar-label">Multi-Head</text>
 <rect x="269.0" y="159.1" width="89.3" height="22.3" rx="4" fill="#10b981" fill-opacity="0.88"/>
 <text x="366.3" y="174.2" class="val-label">9.9K</text>
-<text x="257" y="212.8" text-anchor="end" class="bar-label">Multi-Head + 4 Blocks (bare)</text>
+<text x="257" y="212.8" text-anchor="end" class="bar-label">Multi-Head + 4 Blocks</text>
 <rect x="269.0" y="197.6" width="114.8" height="22.3" rx="4" fill="#ef4444" fill-opacity="0.88"/>
 <text x="391.8" y="212.8" class="val-label">19.2K</text>
 <text x="257" y="251.2" text-anchor="end" class="bar-label">Full Pre-LN GPT</text>
@@ -33,10 +33,10 @@
 <text x="257" y="289.8" text-anchor="end" class="bar-label">Scaled Pre-LN GPT</text>
 <rect x="269.0" y="274.6" width="361.2" height="22.3" rx="4" fill="#7c3aed" fill-opacity="0.88"/>
 <text x="638.2" y="289.8" class="val-label">10.81M</text>
-<text x="257" y="328.2" text-anchor="end" class="bar-label">(Extra) Scaled Pre-LN GPT + Dropout</text>
+<text x="257" y="328.2" text-anchor="end" class="bar-label">Scaled Pre-LN GPT + Dropout</text>
 <rect x="269.0" y="313.1" width="394.7" height="22.3" rx="4" fill="#0f766e" fill-opacity="0.88"/>
 <text x="671.7" y="328.2" class="val-label">25.56M</text>
-<text x="257" y="366.8" text-anchor="end" class="bar-label">BPE Pre-LN GPT (Vocab 2K)</text>
+<text x="257" y="366.8" text-anchor="end" class="bar-label">BPE Pre-LN GPT</text>
 <rect x="269.0" y="351.6" width="366.2" height="22.3" rx="4" fill="#db2777" fill-opacity="0.88"/>
 <text x="643.2" y="366.8" class="val-label">12.28M</text>
 <text x="486.5" y="426" text-anchor="middle" class="axis-label">Trainable Parameters (log scale)</text>
