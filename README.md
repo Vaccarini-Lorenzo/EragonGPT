@@ -23,7 +23,6 @@ All runs were trained on the cleaned *Inheritance Cycle* corpus (`3,508,990` cha
 | **Full Pre-LN GPT** | `57,370` | `1.73` | **`1.72`** | Residual connections + LayerNorm remove the plateau; MLP drives a `-0.47` drop |
 | **Scaled Pre-LN GPT** | `10,808,154` | `1.01` | **`1.13`** | Eragon-like prose & dialogue; first signs of overfitting appear |
 | **(Extra) Scaled Pre-LN GPT + Dropout** | `25,562,202` | `0.88` | **`1.05`** | Low improvement to network size ratio but cleaner spelling & phrasing |
-| **BPE Pre-LN GPT** | `12,276,944` | `0.80/ch` *(2.61/tok)* | **`1.03/ch`** *(3.38/tok)* | New best loss with half the params of Step 7 |
 
 ---
 
