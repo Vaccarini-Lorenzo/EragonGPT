@@ -31,6 +31,13 @@ def require_int_env(name: str) -> int:
     return value
 
 
+def require_non_negative_int_env(name: str) -> int:
+    value = int(require_env(name))
+    if value < 0:
+        raise ValueError(f"{name} must be >= 0, got {value}")
+    return value
+
+
 def require_float_env(name: str) -> float:
     value = float(require_env(name))
     if not (0.0 < value < 1.0):
