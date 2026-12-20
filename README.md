@@ -22,7 +22,7 @@ All runs were trained on the cleaned *Inheritance Cycle* corpus (`3,508,990` cha
 | **Multi-Head + 4 Blocks** | `19,162` | `2.21` | **`2.19`** | 2× params, stalled at `~3.08` for 1,000+ steps (vanishing gradients) |
 | **Full Pre-LN GPT** | `57,370` | `1.73` | **`1.72`** | Residual connections + LayerNorm remove the plateau; MLP drives a `-0.47` drop |
 | **Scaled Pre-LN GPT** | `10,808,154` | `1.01` | **`1.13`** | Eragon-like prose & dialogue; first signs of overfitting appear |
-| **(Extra) Scaled Pre-LN GPT + Dropout** | `25,562,202` | `0.88` | **`1.05`** | Low improvement to network size improvement but cleaner spelling & phrasing |
+| **(Extra) Scaled Pre-LN GPT + Dropout** | `25,562,202` | `0.88` | **`1.05`** | Low improvement to network size ratio but cleaner spelling & phrasing |
 
 ---
 
@@ -192,5 +192,5 @@ The warriors of the force of a man-bearer cloud deadly wrapped onto a low tiny b
 
 - This is a purely educational, non-commercial project; I have no intention of making any profit from it.
 - All books used for local experiments were legally purchased.
-- No copyrighted book text, datasets, or trained weights are included in this repository—only the source code is shared.
+- No copyrighted book text, datasets, or trained weights are included in this repository. Only the source code is shared.
 - *Eragon* and *The Inheritance Cycle* are the property of Christopher Paolini and their respective publishers. This project is not affiliated with or endorsed by them.
