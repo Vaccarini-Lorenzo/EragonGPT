@@ -2,11 +2,11 @@
 
 A small personal exercise to experiment with decoder-only transformer architectures, largely inspired by Andrej Karpathy's lesson ([for reference](https://www.youtube.com/watch?v=kCc8FmEb1nY)).
 
-As a big fan of *Eragon*, I decided to see how a character-level language model behaves when trained on Paolini's work.
+As a big fan of *Eragon*, I decided to see how a character-level (and eventually token-level) language model behaves when trained on Paolini's work. 
 
 ## Architecture Progression & Results
 
-As a learning excercise, rather than jumping straight to a finished Transformer, the experiments below are built **additively**: starting from the simplest possible character baseline, each architecture builds directly on top of the previous one by introducing (or scaling) one piece at a time. That makes it easy to see what each component actually buys in terms of validation loss and generated text.
+As a learning excercise, rather than jumping straight to a finished Transformer, the experiments below are built additively: starting from the simplest possible character baseline, each architecture builds directly on top of the previous one by introducing (or scaling) one piece at a time. That makes it easy to see what each component actually buys in terms of validation loss and generated text.
 
 All runs were trained on the cleaned *Inheritance Cycle* corpus (`3,508,990` characters, `90` unique characters, `90/10` train/validation split, uniform random baseline $\ln(90) = 4.50$). Every chart compares the first **5,000 steps** on the same axis.
 
@@ -72,7 +72,7 @@ Thary iontis wa
 |---:|---:|---:|---:|---:|---:|:---:|---:|---:|---:|---:|
 | `9,946` | `32` | `32` | `4` | `8` | `1` | No | `0.0` | `32` | `1e-3` | `5,000` |
 
-A single attention head only gets one set of weights to average over everything it sees. It's hard to encode multiple relationships between chars in a single head, we might need more.
+A single attention head only gets one set of weights to average over everything it sees. It's hard to encode multiple relationships between chars in a single head: Time to split the 32-dimensional head from Step 2 into 4 8-dimensional heads.
 
 Keeping the exact same embedding width (`32`) and **identical parameter count (`9,946`)**,the single head is split into **4 parallel heads of size 8**. Giving the model four independent communication channels drops validation loss another `-0.10` down to **`2.21`**.
 
@@ -165,7 +165,7 @@ Eragon went to join the above the hall and convince himself hummered in mysterio
 
 ---
 
-### 7. Scaling Further with Dropout
+### 7. Scaling further and adding Dropout
 
 Finally, to push capacity further while countering the overfitting from Step 6 (`10.8M` → `25.6M` params, ~`2.4×`):
 - **Context window**: `512` (`2×` longer wrt the previous experiment)
@@ -184,6 +184,38 @@ Nearly every generated word is now properly spelled English with pseudo-coherent
 **Generated sample (200 chars):**
 ```text
 The warriors of the force of a man-bearer cloud deadly wrapped onto a low tiny buildings, where from battle of a thousand man, pool green, and jet over to the bread into each with a crew of two diamon
+```
+
+---
+
+### 8. Byte-Level BPE Tokenization
+
+How would the model behave if we'd introduce a different vocabulary?
+
+Instead of predicting one character at a time (`vocab = 90`), the tokenizer is swapped to a **Byte-Level BPE tokenizer** (`vocab = 2,000`) fitted on the training split only, compressing the corpus from `3.16M` chars down to `974K` tokens and turning frequent names like `Eragon` and `Saphira` into single tokens:
+- **Effective context**: `256` BPE tokens ≈ `~840` characters (~1.6× longer effective memory compared to the previous Step)
+- **Model size**: back down to `6` heads / `6` blocks / `384` embd (`12.3M` params, less than half of Step 7)
+- **Regularization**: `dropout = 0.3` + best-validation checkpointing
+
+**Important!**: raw BPE cross-entropy isn't directly comparable to character loss, so losses are normalized to `nats/char` (`loss * val_tokens / val_chars`) and bits-per-byte (`bpb`)
+
+Validation loss hits a new best of **`1.03 nats/char`** at step `4,000` before turning upward (`1.0269 → 1.0339`), showing the classic U-shaped overfitting boundary of a small corpus.
+
+| Params | Vocab | Embd | Ctx | Heads | Head Size | Blocks | LN / Res / 4× MLP | Dropout | Batch | LR | Steps |
+|---:|---:|---:|---:|---:|---:|---:|:---:|---:|---:|---:|---:|
+| `12,276,944` | `2,000` (BPE) | `384` | `256` | `6` | `64` | `6` | Yes | `0.3` | `64` | `3e-4` | `5,000` |
+
+![BPE Pre-LN GPT (12.3M)](assets/gpt_bpe_loss.svg)
+
+**Generated sample (200 tokens):**
+```text
+Braising his beard, he deposited the courtyard and took a deep breaths appeared slow, standing in his strab, and murmured, “Gcome, you say. It doesn’t seem to be well far away.”
+
+Sumatching himself upright and paced Eragon’s own account. Instead of midst, he listened. “Is that this goes this happen?”
+
+“Aye. There Kells the dwarves have no way inside, with Nia ago. There are many elves here.”
+
+As I met the same examining the pavilion, Oromis brought about where he found the sites etched in one of his back and gvelvet lined to Eragon, enjoying by the two of them. “That is Islanzadí, but we certain dwarf law, so long as you wish to del
 ```
 
 ---
