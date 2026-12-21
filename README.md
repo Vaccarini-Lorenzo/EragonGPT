@@ -116,7 +116,7 @@ Building on top of the exact same 4-block, 4-head skeleton from Step 4.
 
 To fix the deep-network bottleneck and give each token room to compute on the context it gathers the following optimizations are implemented:
 - **Residual connections**: create an uninterrupted gradient highway straight through the stack.
-- **Pre-LN LayerNorm**: keeps vector scales well-behaved before each sublayer.
+- **Pre-LayerNorm**: keeps vector scales well-behaved before each sublayer.
 - **4× feedforward MLP**: processes each token individually and introduces some non-linear memory capacity.
 
 This is the standard transformer decoder architecture. The `3.08` plateau is overcome by step `250`, and validation loss plunges **`-0.47`** down to **`1.72`**.
